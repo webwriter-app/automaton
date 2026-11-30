@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/npm/@webwriter/automaton@4/schemas/machine.schema.json",
+  "title": "Automaton machine",
+  "description": "The machine of a <webwriter-automaton>: its type, states and transitions, and optionally its alphabet and PDA starting stack. State ids and transition ids must each be unique, and transitions may only refer to existing states. Data that breaks these rules or this schema shows a data error, and the widget can then be neither edited nor simulated. The widget rewrites the block on every edit and drops keys it does not know.",
+  "type": "object",
+  "required": ["format", "version", "type", "states", "transitions"],
+  "properties": {
+    "format": {
+      "description": "Marks the format.",
+      "const": "webwriter-automaton"
+    },
+    "version": {
+      "description": "Version of the format.",
+      "const": 1
+    },
+    "type": {
+      "description": "`dfa`: deterministic finite automaton. It can only be simulated when every state has exactly one transition for every symbol of the alphabet (send missing symbols to a non-final sink state) and no rule reads ε. `nfa`: nondeterministic finite automaton, with ε-moves. `pda`: pushdown automaton, whose rules can change a stack. Runs follow ε-moves on their own, also after the last symbol.",
+      "enum": ["dfa", "nfa", "pda"]
+    },
+    "states": {
+      "description": "The states.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/state" }
+    },
+    "transitions": {
+      "description": "The arrows between states. Put all rules from one state to another into one transition.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/transition" }
+    },
+    "requiredAlphabet": {
+      "description": "The input symbols. When given, the symbol field offers only these and not ε, so leave it out where learners write ε-rules; and a DFA needs a transition for each of them from every state, besides the symbols its rules read. Without it, the alphabet is the symbols the rules read.",
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "examples": [["a", "b"]]
+    },
+    "startingStack": {
+      "description": "PDA only: the stack before each run, bottom first. Empty without it.",
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "examples": [["Z"]]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "state": {
+      "type": "object",
+      "required": ["id", "label", "x", "y"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Unique among the states. Transitions refer to it in `from` and `to`." },
+        "label": { "description": "The name in the circle, such as `q0`.", "type": "string" },
+        "x": { "description": "Horizontal position of the centre in pixels.", "type": "number" },
+        "y": { "description": "Vertical position of the centre in pixels; y grows downwards. States are circles of radius 25, so keep them 150 to 200 apart. Arrows run straight from centre to centre: put no state on the line between two states that a transition joins, so three states joined in a cycle form a triangle, not a row.", "type": "number" },
+        "initial": { "description": "Whether runs start here; simulation needs exactly one initial state.", "type": "boolean", "default": false },
+        "final": { "description": "Whether the state accepts: a run accepts its word when it has read all of it and is in a final state. For a PDA the stack need not be empty.", "type": "boolean", "default": false }
+      },
+      "examples": [{ "id": 0, "label": "q0", "x": 0, "y": 0, "initial": true }]
+    },
+    "transition": {
+      "type": "object",
+      "required": ["id", "from", "to", "rules"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Unique among the transitions; independent of the state ids." },
+        "from": { "$ref": "#/$defs/id", "description": "`id` of the state the arrow leaves." },
+        "to": { "$ref": "#/$defs/id", "description": "`id` of the state the arrow enters; the same as `from` for a loop." },
+        "rules": {
+          "description": "What the transition reads, one rule per symbol. The label lists them.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/rule" }
+        },
+        "bend": { "description": "Curves the arrow to the left of its direction, from -1 to 1; 0 is straight. Give 0.2 to both transitions of an opposite pair, so that they do not overlap. Loops ignore it.", "type": "number", "default": 0, "examples": [0.2] },
+        "loopAngle": { "description": "Where a loop sits on its state, in degrees clockwise from the top: 0 top, 90 right, 180 bottom, 270 left. Point it to a side where none of the state's other arrows leave or enter, or it covers their lines and labels: in a row of states, 0 or 180.", "type": "number", "default": 45 }
+      },
+      "examples": [{ "id": 0, "from": 0, "to": 1, "rules": [{ "read": "a" }, { "read": "b" }] }]
+    },
+    "rule": {
+      "type": "object",
+      "required": ["read"],
+      "properties": {
+        "read": { "description": "The input symbol: one character, or \"\" for ε (NFA and PDA; a DFA reports it as an error). A symbol of several characters only matches in words written with ; between the symbols, such as `go;stop`.", "type": "string", "examples": ["a", ""] },
+        "stack": { "$ref": "#/$defs/stack" }
+      },
+      "examples": [{ "read": "a", "stack": { "op": "push", "symbol": "A", "ifTop": "Z" } }]
+    },
+    "stack": {
+      "description": "PDA only; other types ignore it. The rule's stack operation. Without it, the rule keeps the stack (`none`).",
+      "type": "object",
+      "required": ["op"],
+      "properties": {
+        "op": { "description": "`push`: puts `symbol` on top. `pop`: removes `symbol`; the rule applies only when it is on top. `none`: keeps the stack. `empty`: the rule applies only when the stack is empty; an ε-rule with `empty` into a final state gives acceptance by empty stack.", "enum": ["push", "pop", "none", "empty"] },
+        "symbol": { "description": "The stack symbol that `push` puts on top or `pop` removes; needed for both, ignored otherwise. Stack symbols need no declaration.", "type": "string", "default": "" },
+        "ifTop": { "description": "The rule applies only when this symbol is on top; after a push it stays below the new symbol. It belongs here: an `ifTop` next to `read` is ignored.", "type": "string", "default": "", "examples": ["Z"] }
+      }
+    }
+  }
+}

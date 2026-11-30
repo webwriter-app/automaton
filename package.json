@@ -214,6 +214,7 @@
     "./preview/th": "./assets/preview-th.mp4",
     "./editing-config.json": "./editing-config.json",
     "./custom-elements.json": "./custom-elements.json",
+    "./schemas/*": "./schemas/*",
     "./tests/exchange.*": {
       "source": "./tests/exchange.test.ts",
       "default": "./dist/tests/exchange.*"

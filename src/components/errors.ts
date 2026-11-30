@@ -7,6 +7,7 @@ type AutomatonErrorType = 'missing-transition'
     | 'empty-transition' 
     | 'no-initial-state' 
     | 'multiple-initial-states'
+    | 'configuration-limit'
     | 'other';
 
 export class AutomatonError {
@@ -34,6 +35,8 @@ export class AutomatonError {
                 return html`${msg("No initial state defined")}`;
             case 'multiple-initial-states':
                 return html`${msg("Multiple initial states defined")}`;
+            case 'configuration-limit':
+                return html`${msg("The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.")}`;
             default:
                 return html`<b>${msg("Unknown error")}</b>`;
         }

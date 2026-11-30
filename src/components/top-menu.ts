@@ -27,6 +27,7 @@ import type { Node, StackOperation, Transition } from './automata';
 import { PDA } from './automata/pda';
 import RandExp from 'randexp';
 import { SimulationStatus } from './automata';
+import { AutomatonError } from './errors';
 import { str } from '@lit/localize';
 import { Logger } from '../model/logger';
 
@@ -64,6 +65,10 @@ export class TopMenu extends LitElementWw {
 
     @state()
     private accessor _definitionOpen = false;
+
+    /** Whether the last test run stopped at the configuration limit. */
+    @state()
+    private accessor _testStopped = false;
 
     @property({ type: Object, attribute: false })
     private accessor _setHelpOverlay!: (visible: boolean) => (void);
@@ -208,35 +213,20 @@ export class TopMenu extends LitElementWw {
                             @click=${(e: Event) => {
                                 const reg = new RegExp(this.component.testLanguage);
                                 const randexp = new RandExp(reg);
-                                let accepted = true;
-                                for (let i = 0; i < 10; i++) {
-                                    const word = randexp.gen();
-                                    this.component.automaton.simulator.word = word;
-                                    this.component.automaton.simulator.init();
-                                    const res = this.component.automaton.simulator.simulate();
-                                    accepted &&= res.status === SimulationStatus.ACCEPTED;
-                                }
-                                this.component.automaton.simulator.word = '';
-                                this.component.automaton.simulator.init();
-
-                                (e.target as SlButton).variant = accepted ? 'success' : 'danger';
+                                let accepted: boolean | undefined = true;
+                                for (let i = 0; i < 10 && accepted; i++) accepted = this.testWord(randexp.gen());
+                                this.showTestResult(e.target as SlButton, accepted);
                             }}
                             >${this.msg("Check Automaton")}</sl-button
                         >
 
                         ${this.component.testWords.map(
                             (word) => html`<sl-button
-                                @click=${(e: Event) => {
-                                    this.component.automaton.simulator.word = word;
-                                    this.component.automaton.simulator.init();
-                                    const res = this.component.automaton.simulator.simulate();
-                                    (e.target as SlButton).variant = res.status === SimulationStatus.ACCEPTED ? 'success' : 'danger';
-                                    this.component.automaton.simulator.word = '';
-                                    this.component.automaton.simulator.init();
-                                }}
+                                @click=${(e: Event) => this.showTestResult(e.target as SlButton, this.testWord(word))}
                                 >${word}</sl-button
                             >`
                         )}
+                        ${this._testStopped ? html`<div class="topmenu__note" role="status">${new AutomatonError('configuration-limit').message(this.msg)}</div>` : nothing}
                     </div>
                 </sl-popup>
             </div>
@@ -252,11 +242,28 @@ export class TopMenu extends LitElementWw {
             ${this.renderTypeMenu(buttonSize, boundary)}`;
     }
 
+    /** Runs a word as the test menu does: whether the automaton accepts it, or `undefined` if the run stopped at the configuration limit. */
+    private testWord(word: string): boolean | undefined {
+        const { simulator } = this.component.automaton;
+        simulator.word = word;
+        simulator.init();
+        const res = simulator.simulate();
+        simulator.word = '';
+        simulator.init();
+        if (res.simulationResult?.errors?.some(error => error.type === 'configuration-limit')) return undefined;
+        return res.status === SimulationStatus.ACCEPTED;
+    }
+
+    private showTestResult(button: SlButton, accepted: boolean | undefined) {
+        button.variant = accepted === undefined ? 'warning' : accepted ? 'success' : 'danger';
+        this._testStopped = accepted === undefined;
+    }
+
     private renderTypeMenu(size: string, boundary?: HTMLElement) {
         const label = this.msg("Automaton Type");
-        const { automaton, mode, allowedTypes } = this._component;
+        const { automaton, mode, allowedTypes, settings } = this._component;
         const types = (['dfa', 'nfa', 'pda'] as const).filter(type => allowedTypes.includes(type) && type !== automaton.type);
-        const disabled = mode !== 'edit' || types.length === 0;
+        const disabled = mode !== 'edit' || types.length === 0 || !settings.typeSwitchPermitted;
         const typeLabel = (type: AutomatonType) => type === 'dfa' ? this.msg('DFA') : type === 'nfa' ? this.msg('NFA') : this.msg('PDA');
         return html`
             <div class="topmenu__button_group" @keydown=${(event: KeyboardEvent) => {

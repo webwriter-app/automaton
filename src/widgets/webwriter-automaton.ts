@@ -63,15 +63,19 @@ const stringListProperty = {
 export type AutomatonType = "dfa" | "nfa" | "pda";
 
 /**
- * Automaton editor and simulator.
+ * Interactive state-diagram editor and simulator for finite automata (DFA, NFA) and pushdown automata (PDA). Learners build the machine in edit mode and run words step by step in simulate mode. Without a data block the widget starts as an empty DFA.
  *
- * Conversions: a JFLAP file (`.jff`, finite and pushdown automata) imports and exports; bends and loop angles are not part of that format and the test for an empty stack becomes an unconditional transition. The diagram exports as `image/svg+xml`, the transitions as a `table`.
+ * JFLAP files (`.jff`, finite and pushdown automata) import and export without bends and loop angles; a test for an empty stack becomes an unconditional transition. The diagram exports as `image/svg+xml`, the transitions as a `table`.
  *
- * Signal `accepted`: a boolean that is true while the last simulation run accepted its word and false otherwise, also after a reset.
- *
- * Theme: `--ww-text-color`, `--ww-font-family`, `--ww-theme-accent-1` and `-2`; width limit `--ww-widget-max` (2100px).
+ * @data {schemas/machine.schema.json} - The machine: its type, states and transitions, and optionally its alphabet and PDA starting stack.
+ * @fires optionschange - Bubbling `Event` after the data block, the mode or an authored setting changed, so that the editor reads the widget's options and actions again.
  * @part canvas - The diagram surface.
  * @part state - A state of the diagram.
+ * @cssprop --ww-text-color - Color of labels and menu text.
+ * @cssprop --ww-font-family - Font of labels and menus.
+ * @cssprop --ww-theme-accent-1 - Selected and hovered states and transitions.
+ * @cssprop --ww-theme-accent-2 - States and transitions active in a simulation; hovered states.
+ * @cssprop --ww-widget-max - Maximum width of the widget (default `2100px`).
  */
 @customElement("webwriter-automaton")
 export class AutomatonComponent extends AutomatonOptions {
@@ -99,6 +103,11 @@ export class AutomatonComponent extends AutomatonOptions {
 	static options = options;
 	static optionGroups = optionGroups;
 
+	static signals = {
+		/** True while the simulation panel shows that the automaton accepts the entered word (after Check, an animation or a step-by-step run); false otherwise, also after a reset. The test menu does not change it. Not stored in the document. */
+		accepted: { shape: "boolean", label: "Word accepted" },
+	};
+
 	static convertFrom = { ".jff": importJff };
 	static convertTo = { ".jff": exportJff, "image/svg+xml": exportSvg, table: exportTable };
 
@@ -115,23 +124,24 @@ export class AutomatonComponent extends AutomatonOptions {
 	/** @internal */
 	public readonly settings = new Settings(this);
 
+	/** Editor actions of the widget drawer: complete a DFA with a sink state, and switch between DFA, NFA and PDA. */
 	public override readonly actions = drawerActions(this);
 
-	/** The current mode. Can be `'edit'`, or `'simulate'`. */
+	/** Opening view: `edit` (build the diagram; default) or `simulate` (run words). Learners switch with the mode toggle; a mode missing from `allowedmodes` becomes its first entry. Simulate shows no input while the machine has errors. */
 	@property({ type: String, attribute: true, reflect: true, useDefault: true })
 	public accessor mode: "edit" | "simulate" = "edit";
 
-	/** A regular expression to check the language of the automaton against. */
+	/** Regular expression without slashes (JavaScript syntax), such as `a(ba)*`. The test menu's Check Automaton button passes when the automaton accepts 10 random words generated from it (rejection is not tested). Every generated word must be in the language: for aⁿbⁿ write `ab|aabb|aaabbb`, not `a+b+`. Without a pattern the button still appears next to `testwords` and checks only the empty word. */
 	@property({ type: String, attribute: true, reflect: true, useDefault: true })
 	public accessor testLanguage: string = "";
 
-	/** Words used for automatically testing the automaton as a string separated by spaces. */
+	/** JSON array of words, such as `["ab","aab"]` (not space-separated). The test menu, in either mode, gets a button per word that turns green when the automaton accepts it and red when it rejects it; there is no expected answer and no score. */
 	@property({ type: Array, attribute: true, reflect: true, useDefault: true })
 	public accessor testWords: string[] = [];
 
 	private _verbose: boolean = false;
 
-	/** Enables logging of numerous events to the console. */
+	/** Logs editor and simulation events to the browser console. For debugging only. */
 	@property({ type: Boolean, attribute: true, reflect: true })
 	public set verbose(v: boolean) {
 		this._verbose = v;
@@ -141,34 +151,34 @@ export class AutomatonComponent extends AutomatonOptions {
 		return this._verbose;
 	}
 
-	/** The encoded permissions for the editor. */
+	/** Three digits for states, transitions and the PDA starting stack, each the sum of 4 (add), 2 (delete) and 1 (change: rename, move, initial/final, symbols): `777` all (default), `000` read-only. Applies to edit mode. Switching the type needs change on transitions, and the sink completion add on states and transitions. Write all three digits; a missing digit counts as 0. */
 	@property({ type: String, attribute: true, reflect: true, useDefault: true })
 	// @ts-expect-error The authored attribute `permissions` predates the editor's `permissions` declaration, which has another type.
 	public accessor permissions: string = "777";
 
-	/** If true, the widget displays automaton error messages. */
+	/** `"true"` (default) lists the automaton's errors and marks faulty states; `"false"` hides them (any other value, an empty one too, counts as `"false"`). Errors block simulation either way. */
 	@property({ type: String, attribute: true, reflect: true, useDefault: true })
-	public accessor showHelp: string = "true";
+	public accessor showHelp: "true" | "false" = "true";
 
-	/** If true, the widget allows viewing the automaton's formal definition. */
+	/** `"true"` (default) or `"false"`: whether the Definition pane shows the formal definition (states, alphabet, transitions, initial and final states). */
 	@property({ type: String, attribute: true, reflect: true, useDefault: true })
-	public accessor showFormalDefinition: string = "true";
+	public accessor showFormalDefinition: "true" | "false" = "true";
 
-	/** If true, the widget allows viewing the automaton's transition table. */
+	/** `"true"` (default) or `"false"`: whether the Definition pane shows the transition table. With both panes `"false"` the Definition button is disabled. */
 	@property({ type: String, attribute: true, reflect: true, useDefault: true })
-	public accessor showTransitionsTable: string = "true";
+	public accessor showTransitionsTable: "true" | "false" = "true";
 
-	/** The types of automata that are allowed in the editor. */
+	/** Space-separated types that the type menu offers in edit mode and a JFLAP import accepts: `dfa`, `nfa`, `pda` (default all three). An empty value forbids switching. The type in the data block loads either way. */
 	@property(stringListProperty)
-	public accessor allowedTypes: string[] = ["dfa", "nfa", "pda"];
+	public accessor allowedTypes: ("dfa" | "nfa" | "pda")[] = ["dfa", "nfa", "pda"];
 
-	/** The modes that are allowed in the editor. */
+	/** Space-separated modes learners may use: `edit`, `simulate` (default both). `simulate` alone makes a trace-only exercise. */
 	@property(stringListProperty)
-	public accessor allowedModes: string[] = ["edit", "simulate"];
+	public accessor allowedModes: ("edit" | "simulate")[] = ["edit", "simulate"];
 
-	/** The transformations that are allowed in the editor. */
+	/** Space-separated transformations learners may apply: `sink` (complete a DFA with a sink state; the default). An empty value turns it off. */
 	@property(stringListProperty)
-	public accessor allowedTransformations: string[] = ["sink"];
+	public accessor allowedTransformations: "sink"[] = ["sink"];
 
 	/** The authored states from the JSON data block. */
 	public get nodes(): readonly Node[] { return this._machine.nodes; }
@@ -179,8 +189,8 @@ export class AutomatonComponent extends AutomatonOptions {
 	/** The authored PDA starting stack, ordered from bottom to top. */
 	public get startingStack(): readonly string[] { return this._machine.startingStack; }
 
-	/** The authored automaton type. */
-	public get type(): AutomatonType { return this._machine.type; }
+	/** The authored automaton type: `dfa`, `nfa` or `pda`. */
+	public get type(): "dfa" | "nfa" | "pda" { return this._machine.type; }
 
 	/** The explicitly configured alphabet from the JSON data block. */
 	public get forcedAlphabet(): readonly string[] { return this._machine.requiredAlphabet; }
@@ -194,7 +204,7 @@ export class AutomatonComponent extends AutomatonOptions {
 
 	readonly #accepted = signal(false);
 
-	/** Published for other widgets. */
+	/** @internal The readable signals that `static signals` declares. */
 	readonly signals = { accepted: computed(() => this.#accepted.get()) };
 
 	@query("#toolMenu") private accessor toolMenu!: ToolMenu;
@@ -370,7 +380,8 @@ export class AutomatonComponent extends AutomatonOptions {
 
 	/** @internal */
 	public async switchType(type: AutomatonType) {
-		if (this.mode !== "edit" || !this.allowedTypes.includes(type) || this.type === type || !this.canWriteMachine()) return;
+		if (this.mode !== "edit" || !this.allowedTypes.includes(type) || this.type === type ||
+			!this.settings.typeSwitchPermitted || !this.canWriteMachine()) return;
 		this.saveMachine({
 			...this._machine, type, nodes: this.authoredNodes(),
 			transitions: transitionsForType(this.authoredTransitions(), type),
@@ -576,7 +587,7 @@ export class AutomatonComponent extends AutomatonOptions {
 		return {
 			msg: this.msg,
 			mode: this.mode,
-			offersSink: this.automaton instanceof DFA && this.sinkStateEnabled === true,
+			offersSink: this.automaton instanceof DFA && this.sinkStateEnabled === true && this.settings.sinkPermitted,
 			canAddNode: this.settings.permissions.node.add,
 		};
 	}

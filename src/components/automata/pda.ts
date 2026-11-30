@@ -4,6 +4,15 @@ import { ManualAutoSimulator } from './manual-auto';
 import { sourceMsg } from '../../../localization/localizer';
 import { Logger } from '../../model/logger';
 import { AutomatonType } from '../../widgets/webwriter-automaton';
+import { AutomatonError } from '../errors';
+
+/**
+ * Configurations that one automatic run explores at most, as JFLAP limits them: an ε-cycle that keeps pushing
+ * would otherwise run forever. A nondeterministic palindrome PDA explores about 25,000 for a word of 300 symbols.
+ */
+export const MAX_CONFIGURATIONS = 50_000;
+/** Configurations that the ε-closure of one configuration explores at most. Each step of a cycle that pushes copies a longer stack, so its share is smaller. */
+export const MAX_CLOSURE_CONFIGURATIONS = 1_000;
 
 export class PDA extends Automaton {
     public simulator: PDASimulator;
@@ -104,6 +113,14 @@ class PDASimulator extends ManualAutoSimulator {
         // Cache the epsilon closure computations for performance
         const epsilonClosures = new Map<string, Set<{ nodes: Node[]; transitions: PathTransition[]; stacks: string[][] }>>();
 
+        let explored = 0;
+        let limitReached = false;
+        const stopped = (): SimulationResult => ({
+            accepted: false,
+            path: { nodes: [], transitions: [], stacks: [] },
+            errors: [new AutomatonError('configuration-limit')]
+        });
+
         const getEpsilonClosure = (
             node: Node,
             stack: string[]
@@ -129,6 +146,11 @@ class PDASimulator extends ManualAutoSimulator {
 
                 visited.add(generateKey(currentNode, currentStack));
                 closure.add(current);
+                explored++;
+                if (explored > MAX_CONFIGURATIONS || closure.size > MAX_CLOSURE_CONFIGURATIONS) {
+                    limitReached = true;
+                    return closure;
+                }
 
                 const currentEpsilonTransitions = this._a.getTransitionsFromNode(currentNode).filter((t) => t.symbols.includes(''));
 
@@ -144,7 +166,7 @@ class PDASimulator extends ManualAutoSimulator {
                         const currentSymbol = transition.symbols[i];
 
                         if (currentSymbol !== '') continue;
-                        if (stackOperation.condition && stackOperation.condition !== stack[stack.length - 1]) continue;
+                        if (stackOperation.condition && stackOperation.condition !== currentStack[currentStack.length - 1]) continue;
 
                         const newStack = [...currentStack];
 
@@ -194,6 +216,7 @@ class PDASimulator extends ManualAutoSimulator {
 
         // Start with epsilon closure of initial node
         const initialClosure = getEpsilonClosure(initialNode, this._initialStack);
+        if (limitReached) return stopped();
         const queue: SearchState[] = Array.from(initialClosure).map((closurePath) => ({
             node: closurePath.nodes[closurePath.nodes.length - 1],
             wordIndex: 0,
@@ -210,6 +233,7 @@ class PDASimulator extends ManualAutoSimulator {
                 continue;
             }
             visitedStates.add(stateKey);
+            if (++explored > MAX_CONFIGURATIONS) return stopped();
 
             if (wordIndex >= this._word.length) {
                 if (node.final) {
@@ -252,6 +276,7 @@ class PDASimulator extends ManualAutoSimulator {
                     }
 
                     const targetClosure = getEpsilonClosure(targetNode, [...newStack]);
+                    if (limitReached) return stopped();
 
                     for (const closurePath of targetClosure) {
                         const newPathNodes = [...path.nodes, ...closurePath.nodes];

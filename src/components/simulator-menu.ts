@@ -103,6 +103,9 @@ export class SimulatorMenu extends LitElementWw {
             return null;
         }
         else if (this._simulationResult.errors && this._simulationResult.errors.length > 0) {
+            const limit = this._simulationResult.errors.find(e => e.type === 'configuration-limit');
+            // Not a fault of the machine's structure: say only why the run stopped.
+            if (limit) return html`<div class="simulator__label"><span>${limit.message(this.msg)}</span></div>`;
             return html`<div
                 class="simulator__label">
                     <span>
