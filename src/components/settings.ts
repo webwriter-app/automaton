@@ -43,10 +43,22 @@ export class Settings {
         this.parentComponent.setAttribute('permissions', encoded);
     }
 
+    /** Whether `permissions` allow a type switch, which rewrites every transition's rules. */
+    get typeSwitchPermitted() {
+        return this.permissions.edge.change;
+    }
+
+    /** Whether `permissions` allow completing a DFA with a sink, which adds a state and transitions. */
+    get sinkPermitted() {
+        const { node, edge } = this.permissions;
+        return node.add && edge.add;
+    }
+
     get sinkDisabledReason() {
         const { automaton, mode, sinkStateEnabled, msg } = this.parentComponent;
         if (!(automaton instanceof DFA)) return msg('Sink completion is only available for DFAs.');
         if (!sinkStateEnabled) return msg('Sink state completion is turned off.');
+        if (!this.sinkPermitted) return msg('Adding states and transitions is not permitted.');
         if (mode !== 'edit') return msg('Switch to Edit mode to complete the DFA.');
         switch (sinkStateStatus(automaton)) {
             case 'empty': return msg('Add a state before completing the DFA.');
@@ -62,12 +74,14 @@ export function drawerActions(widget: AutomatonComponent) {
     const changeType = (type: AutomatonType, label: string) => {
         const { automaton, allowedTypes, mode } = widget;
         const hidden = type === automaton.type || !allowedTypes.includes(type);
-        const disabled = mode !== 'edit';
+        const reason = mode !== 'edit' ? msg('Switch to Edit mode to change the automaton type.')
+            : !widget.settings.typeSwitchPermitted ? msg('Changing transitions is not permitted.') : undefined;
+        const disabled = reason !== undefined;
         const losesStackOperations = !hidden && !disabled && automaton.type === 'pda' && type !== 'pda' &&
             automaton.transitions.get().some(edge => edge.stackOperations?.some(op => op.operation !== 'none' || op.condition));
         return {
             label: { _: label }, group: 'editing', buttonGroup: 'automaton-type', hidden, disabled,
-            disabledReason: disabled ? { _: msg('Switch to Edit mode to change the automaton type.') } : undefined,
+            disabledReason: reason === undefined ? undefined : { _: reason },
             confirm: losesStackOperations ? { _: msg('Switching away from PDA removes its stack operations. Continue?') } : undefined,
         };
     };

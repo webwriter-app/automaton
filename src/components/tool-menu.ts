@@ -34,7 +34,7 @@ export class ToolMenu extends LitElementWw {
         if (!component) return nothing;
         const { msg } = component;
         const canAddNode = component.settings.permissions.node.add;
-        const showSink = component.automaton.type === 'dfa' && component.sinkStateEnabled;
+        const showSink = component.automaton.type === 'dfa' && component.sinkStateEnabled && component.settings.sinkPermitted;
         if (!canAddNode && !showSink) return nothing;
 
         const label = msg("Add node");

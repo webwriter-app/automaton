@@ -628,6 +628,34 @@ describe("Simulation Tests", () => {
 			assert.equal(machineData(widget).type, "nfa");
 			assert.deepEqual(machineData(widget).transitions, [edge(0, 0, 1, "a")]);
 		});
+
+		it("keeps type switches and sink completion behind permissions", async () => {
+			const widget = await createConfiguredDFA();
+			setMachine(widget, { requiredAlphabet: ["a", "b", "c"] });
+			widget.setAttribute("permissions", "000");
+			await widget.updateComplete;
+			const before = machineText(widget);
+			const topMenu = widget.shadowRoot!.querySelector("#topMenu") as HTMLElement & { updateComplete: Promise<unknown> };
+			await topMenu.updateComplete;
+			const typeButton = topMenu.shadowRoot!.querySelector<SlButton>('[title="Automaton Type"]')!;
+			assert.isTrue(typeButton.disabled, "Read-only learners cannot open the type menu");
+			assert.isTrue(widget.actions.switchToNfa.disabled);
+			await widget.switchToNfa();
+			assert.equal(machineText(widget), before);
+
+			const toolMenu = widget.shadowRoot!.querySelector("#toolMenu") as HTMLElement & { updateComplete: Promise<unknown> };
+			await toolMenu.updateComplete;
+			assert.isNull(toolMenu.shadowRoot!.querySelector(".toolmenu__sink"), "The sink would add a state");
+			assert.isTrue(widget.actions.completeDfaWithSink.disabled);
+			await widget.completeDfaWithSink();
+			assert.equal(machineText(widget), before);
+
+			widget.setAttribute("permissions", "451");
+			await widget.updateComplete;
+			assert.isFalse(widget.actions.completeDfaWithSink.disabled);
+			await widget.switchToNfa();
+			assert.equal(machineData(widget).type, "nfa");
+		});
 	});
 
 	describe("Responsive layout", () => {
@@ -1653,6 +1681,70 @@ describe("Simulation Tests", () => {
 					`Word '${word}' should be ${expected} without errors`
 				);
 			});
+		});
+
+		it("tests ifTop on a later ε-move of a chain against the stack the chain has built", async () => {
+			const run = async (ifTop: string) => {
+				const widget = document.createElement("webwriter-automaton") as AutomatonComponent;
+				setMachine(widget, { type: "pda", startingStack: ["Z"] });
+				setMachine(widget, { states: [state(0, 0, 0, { initial: true }), state(1, 150, 0), state(2, 300, 0, { final: true })] });
+				setMachine(widget, { transitions: [
+					edge(0, 0, 1, { read: "", stack: { op: "push", symbol: "A" } }),
+					edge(1, 1, 2, { read: "", stack: { op: "none", ifTop } }),
+				] });
+				document.body.append(widget);
+				await widget.updateComplete;
+				const simulator = widget.automaton.simulator;
+				simulator.word = "";
+				return simulator.simulate()!;
+			};
+
+			const pushed = await run("A");
+			assert.equal(pushed.status, "accepted", "The second ε-move sees the A that the first one pushed");
+			assert.deepEqual(pushed.simulationResult?.path?.stacks, [["Z"], ["Z", "A"], ["Z", "A"]]);
+			assert.equal((await run("Z")).status, "no_path", "Z is no longer on top after the push");
+		});
+
+		it("stops an ε-cycle that keeps pushing at the configuration limit and says why", async function () {
+			this.timeout(20000);
+			automaton!.automaton.simulator.word = "0".repeat(200);
+			assert.equal(automaton!.automaton.simulator.simulate().status, "accepted", "A long word below the limit is still decided");
+
+			const widget = document.createElement("webwriter-automaton") as AutomatonComponent;
+			widget.style.width = "800px";
+			widget.setAttribute("testwords", '["a"]');
+			setMachine(widget, { type: "pda", startingStack: ["Z"] });
+			setMachine(widget, { states: [state(0, 0, 0, { initial: true }), state(1, 150, 0, { final: true })] });
+			setMachine(widget, { transitions: [
+				edge(0, 0, 0, { read: "", stack: { op: "push", symbol: "A" } }),
+				edge(1, 0, 1, { read: "a", stack: { op: "none" } }),
+			] });
+			document.body.append(widget);
+			await widget.updateComplete;
+			const simulator = widget.automaton.simulator;
+			simulator.word = "a";
+			const started = performance.now();
+			const result = simulator.simulate();
+			assert.isBelow(performance.now() - started, 2000, "The run stops quickly");
+			assert.equal(result.status, "error");
+			assert.deepEqual(result.simulationResult?.errors?.map(error => error.type), ["configuration-limit"]);
+
+			widget.mode = "simulate";
+			await widget.updateComplete;
+			const menu = widget.shadowRoot!.querySelector("#simulatorMenu") as HTMLElement & { run(): void; updateComplete: Promise<unknown> };
+			menu.run();
+			await menu.updateComplete;
+			const label = menu.shadowRoot!.querySelector(".simulator__label")!.textContent!;
+			assert.include(label, "too many configurations");
+			assert.notInclude(label, "Please fix", "The machine itself has no error to fix");
+
+			const topMenu = widget.shadowRoot!.querySelector("#topMenu") as HTMLElement & { updateComplete: Promise<unknown> };
+			const word = [...topMenu.shadowRoot!.querySelectorAll<SlButton>(".topmenu__popup sl-button")]
+				.find(button => button.textContent?.trim() === "a")!;
+			word.click();
+			await topMenu.updateComplete;
+			assert.equal(word.variant, "warning", "Neither accepted nor rejected");
+			assert.include(topMenu.shadowRoot!.querySelector(".topmenu__note")?.textContent, "too many configurations");
 		});
 	});
 });

@@ -8,8 +8,30 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Automaton editor and simulator.\n\nConversions: a JFLAP file (`.jff`, finite and pushdown automata) imports and exports; bends and loop angles are not part of that format and the test for an empty stack becomes an unconditional transition. The diagram exports as `image/svg+xml`, the transitions as a `table`.\n\nSignal `accepted`: a boolean that is true while the last simulation run accepted its word and false otherwise, also after a reset.\n\nTheme: `--ww-text-color`, `--ww-font-family`, `--ww-theme-accent-1` and `-2`; width limit `--ww-widget-max` (2100px).",
+          "description": "Interactive state-diagram editor and simulator for finite automata (DFA, NFA) and pushdown automata (PDA). Learners build the machine in edit mode and run words step by step in simulate mode. Without a data block the widget starts as an empty DFA.\n\nJFLAP files (`.jff`, finite and pushdown automata) import and export without bends and loop angles; a test for an empty stack becomes an unconditional transition. The diagram exports as `image/svg+xml`, the transitions as a `table`.",
           "name": "AutomatonComponent",
+          "cssProperties": [
+            {
+              "description": "Color of labels and menu text.",
+              "name": "--ww-text-color"
+            },
+            {
+              "description": "Font of labels and menus.",
+              "name": "--ww-font-family"
+            },
+            {
+              "description": "Selected and hovered states and transitions.",
+              "name": "--ww-theme-accent-1"
+            },
+            {
+              "description": "States and transitions active in a simulation; hovered states.",
+              "name": "--ww-theme-accent-2"
+            },
+            {
+              "description": "Maximum width of the widget (default `2100px`).",
+              "name": "--ww-widget-max"
+            }
+          ],
           "cssParts": [
             {
               "description": "The diagram surface.",
@@ -79,7 +101,8 @@
               "kind": "field",
               "name": "actions",
               "privacy": "public",
-              "readonly": true
+              "readonly": true,
+              "description": "Editor actions of the widget drawer: complete a DFA with a sink state, and switch between DFA, NFA and PDA."
             },
             {
               "kind": "field",
@@ -89,7 +112,7 @@
               },
               "privacy": "public",
               "default": "\"edit\"",
-              "description": "The current mode. Can be `'edit'`, or `'simulate'`.",
+              "description": "Opening view: `edit` (build the diagram; default) or `simulate` (run words). Learners switch with the mode toggle; a mode missing from `allowedmodes` becomes its first entry. Simulate shows no input while the machine has errors.",
               "attribute": "mode",
               "reflects": true
             },
@@ -101,8 +124,8 @@
               },
               "privacy": "public",
               "default": "\"\"",
-              "description": "A regular expression to check the language of the automaton against.",
-              "attribute": "testLanguage",
+              "description": "Regular expression without slashes (JavaScript syntax), such as `a(ba)*`. The test menu's Check Automaton button passes when the automaton accepts 10 random words generated from it (rejection is not tested). Every generated word must be in the language: for aⁿbⁿ write `ab|aabb|aaabbb`, not `a+b+`. Without a pattern the button still appears next to `testwords` and checks only the empty word.",
+              "attribute": "testlanguage",
               "reflects": true
             },
             {
@@ -113,8 +136,8 @@
               },
               "privacy": "public",
               "default": "[]",
-              "description": "Words used for automatically testing the automaton as a string separated by spaces.",
-              "attribute": "testWords",
+              "description": "JSON array of words, such as `[\"ab\",\"aab\"]` (not space-separated). The test menu, in either mode, gets a button per word that turns green when the automaton accepts it and red when it rejects it; there is no expected answer and no score.",
+              "attribute": "testwords",
               "reflects": true,
               "inheritedFrom": {
                 "name": "AutomatonOptions",
@@ -123,18 +146,9 @@
             },
             {
               "kind": "field",
-              "name": "_verbose",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
               "name": "verbose",
               "privacy": "public",
-              "description": "Enables logging of numerous events to the console.",
+              "description": "Logs editor and simulation events to the browser console. For debugging only.",
               "type": {
                 "text": "boolean"
               },
@@ -149,7 +163,7 @@
               },
               "privacy": "public",
               "default": "\"777\"",
-              "description": "The encoded permissions for the editor.",
+              "description": "Three digits for states, transitions and the PDA starting stack, each the sum of 4 (add), 2 (delete) and 1 (change: rename, move, initial/final, symbols): `777` all (default), `000` read-only. Applies to edit mode. Switching the type needs change on transitions, and the sink completion add on states and transitions. Write all three digits; a missing digit counts as 0.",
               "attribute": "permissions",
               "reflects": true
             },
@@ -161,8 +175,8 @@
               },
               "privacy": "public",
               "default": "\"true\"",
-              "description": "If true, the widget displays automaton error messages.",
-              "attribute": "showHelp",
+              "description": "`\"true\"` (default) lists the automaton's errors and marks faulty states; `\"false\"` hides them (any other value, an empty one too, counts as `\"false\"`). Errors block simulation either way.",
+              "attribute": "showhelp",
               "reflects": true,
               "inheritedFrom": {
                 "name": "AutomatonOptions",
@@ -177,8 +191,8 @@
               },
               "privacy": "public",
               "default": "\"true\"",
-              "description": "If true, the widget allows viewing the automaton's formal definition.",
-              "attribute": "showFormalDefinition",
+              "description": "`\"true\"` (default) or `\"false\"`: whether the Definition pane shows the formal definition (states, alphabet, transitions, initial and final states).",
+              "attribute": "showformaldefinition",
               "reflects": true,
               "inheritedFrom": {
                 "name": "AutomatonOptions",
@@ -193,8 +207,8 @@
               },
               "privacy": "public",
               "default": "\"true\"",
-              "description": "If true, the widget allows viewing the automaton's transition table.",
-              "attribute": "showTransitionsTable",
+              "description": "`\"true\"` (default) or `\"false\"`: whether the Definition pane shows the transition table. With both panes `\"false\"` the Definition button is disabled.",
+              "attribute": "showtransitionstable",
               "reflects": true,
               "inheritedFrom": {
                 "name": "AutomatonOptions",
@@ -209,8 +223,8 @@
               },
               "privacy": "public",
               "default": "[\"dfa\", \"nfa\", \"pda\"]",
-              "description": "The types of automata that are allowed in the editor.",
-              "attribute": "allowedTypes",
+              "description": "Space-separated types that the type menu offers in edit mode and a JFLAP import accepts: `dfa`, `nfa`, `pda` (default all three). An empty value forbids switching. The type in the data block loads either way.",
+              "attribute": "allowedtypes",
               "inheritedFrom": {
                 "name": "AutomatonOptions",
                 "module": "src/components/automaton-options.ts"
@@ -224,8 +238,8 @@
               },
               "privacy": "public",
               "default": "[\"edit\", \"simulate\"]",
-              "description": "The modes that are allowed in the editor.",
-              "attribute": "allowedModes",
+              "description": "Space-separated modes learners may use: `edit`, `simulate` (default both). `simulate` alone makes a trace-only exercise.",
+              "attribute": "allowedmodes",
               "inheritedFrom": {
                 "name": "AutomatonOptions",
                 "module": "src/components/automaton-options.ts"
@@ -239,8 +253,8 @@
               },
               "privacy": "public",
               "default": "[\"sink\"]",
-              "description": "The transformations that are allowed in the editor.",
-              "attribute": "allowedTransformations",
+              "description": "Space-separated transformations learners may apply: `sink` (complete a DFA with a sink state; the default). An empty value turns it off.",
+              "attribute": "allowedtransformations",
               "inheritedFrom": {
                 "name": "AutomatonOptions",
                 "module": "src/components/automaton-options.ts"
@@ -280,10 +294,10 @@
               "kind": "field",
               "name": "type",
               "type": {
-                "text": "AutomatonType"
+                "text": "\"dfa\" | \"nfa\" | \"pda\""
               },
               "privacy": "public",
-              "description": "The authored automaton type.",
+              "description": "The authored automaton type: `dfa`, `nfa` or `pda`.",
               "readonly": true
             },
             {
@@ -301,272 +315,9 @@
               "name": "forcedAlphabetInput"
             },
             {
-              "kind": "field",
-              "name": "#accepted",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "readonly": true,
-              "default": "{ accepted: computed(() => this.#accepted.get()) }",
-              "description": "Published for other widgets."
-            },
-            {
-              "kind": "field",
-              "name": "toolMenu",
-              "type": {
-                "text": "ToolMenu"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "simulatorMenu",
-              "type": {
-                "text": "SimulatorMenu"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "topMenu",
-              "type": {
-                "text": "TopMenu"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "_machine",
-              "type": {
-                "text": "Machine"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "_invalidMachineData",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "machineText",
-              "type": {
-                "text": "string | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "machineReadPending",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "_graph",
-              "type": {
-                "text": "Graph | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "_automaton",
-              "type": {
-                "text": "Automaton"
-              },
-              "privacy": "private",
-              "default": "new DFA([], [])"
-            },
-            {
-              "kind": "field",
-              "name": "_helpOverlay",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "_topMenuCollapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "method",
-              "name": "createAutomaton",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "Automaton"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "type",
-                  "type": {
-                    "text": "AutomatonType"
-                  }
-                },
-                {
-                  "name": "nodes",
-                  "type": {
-                    "text": "Node[]"
-                  }
-                },
-                {
-                  "name": "transitions",
-                  "type": {
-                    "text": "Transition[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "replaceAutomaton",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "a",
-                  "type": {
-                    "text": "Automaton"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "wireMenus",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "canSimulate",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "toggleMode",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "authoredNodes",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "a",
-                  "default": "this.automaton"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "authoredTransitions",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "a",
-                  "default": "this.automaton"
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "machineBlock",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
               "kind": "method",
               "name": "dataChanged",
               "privacy": "protected"
-            },
-            {
-              "kind": "method",
-              "name": "syncMachine",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "canWriteMachine",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "saveMachine",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "machine",
-                  "type": {
-                    "text": "Machine"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "writeBlock",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "text",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "setAccepted",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "CustomEvent<boolean>"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "saveStartingStack",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "helpArgs",
-              "privacy": "private"
             },
             {
               "kind": "field",
@@ -643,29 +394,6 @@
                 "name": "AutomatonOptions",
                 "module": "src/components/automaton-options.ts"
               }
-            },
-            {
-              "kind": "method",
-              "name": "writeSetting",
-              "privacy": "protected",
-              "parameters": [
-                {
-                  "name": "attribute",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "AutomatonOptions",
-                "module": "src/components/automaton-options.ts"
-              }
             }
           ],
           "events": [
@@ -673,7 +401,8 @@
               "name": "optionschange",
               "type": {
                 "text": "Event"
-              }
+              },
+              "description": "Bubbling `Event` after the data block, the mode or an authored setting changed, so that the editor reads the widget's options and actions again."
             }
           ],
           "attributes": [
@@ -683,30 +412,30 @@
                 "text": "\"edit\" | \"simulate\""
               },
               "default": "\"edit\"",
-              "description": "The current mode. Can be `'edit'`, or `'simulate'`.",
+              "description": "Opening view: `edit` (build the diagram; default) or `simulate` (run words). Learners switch with the mode toggle; a mode missing from `allowedmodes` becomes its first entry. Simulate shows no input while the machine has errors.",
               "fieldName": "mode"
             },
             {
-              "name": "testLanguage",
+              "name": "testlanguage",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
-              "description": "A regular expression to check the language of the automaton against.",
+              "description": "Regular expression without slashes (JavaScript syntax), such as `a(ba)*`. The test menu's Check Automaton button passes when the automaton accepts 10 random words generated from it (rejection is not tested). Every generated word must be in the language: for aⁿbⁿ write `ab|aabb|aaabbb`, not `a+b+`. Without a pattern the button still appears next to `testwords` and checks only the empty word.",
               "fieldName": "testLanguage"
             },
             {
-              "name": "testWords",
+              "name": "testwords",
               "type": {
                 "text": "string[]"
               },
               "default": "[]",
-              "description": "Words used for automatically testing the automaton as a string separated by spaces.",
+              "description": "JSON array of words, such as `[\"ab\",\"aab\"]` (not space-separated). The test menu, in either mode, gets a button per word that turns green when the automaton accepts it and red when it rejects it; there is no expected answer and no score.",
               "fieldName": "testWords"
             },
             {
               "name": "verbose",
-              "description": "Enables logging of numerous events to the console.",
+              "description": "Logs editor and simulation events to the browser console. For debugging only.",
               "type": {
                 "text": "boolean"
               },
@@ -718,61 +447,61 @@
                 "text": "string"
               },
               "default": "\"777\"",
-              "description": "The encoded permissions for the editor.",
+              "description": "Three digits for states, transitions and the PDA starting stack, each the sum of 4 (add), 2 (delete) and 1 (change: rename, move, initial/final, symbols): `777` all (default), `000` read-only. Applies to edit mode. Switching the type needs change on transitions, and the sink completion add on states and transitions. Write all three digits; a missing digit counts as 0.",
               "fieldName": "permissions"
             },
             {
-              "name": "showHelp",
+              "name": "showhelp",
               "type": {
-                "text": "string"
+                "text": "\"true\" | \"false\""
               },
               "default": "\"true\"",
-              "description": "If true, the widget displays automaton error messages.",
+              "description": "`\"true\"` (default) lists the automaton's errors and marks faulty states; `\"false\"` hides them (any other value, an empty one too, counts as `\"false\"`). Errors block simulation either way.",
               "fieldName": "showHelp"
             },
             {
-              "name": "showFormalDefinition",
+              "name": "showformaldefinition",
               "type": {
-                "text": "string"
+                "text": "\"true\" | \"false\""
               },
               "default": "\"true\"",
-              "description": "If true, the widget allows viewing the automaton's formal definition.",
+              "description": "`\"true\"` (default) or `\"false\"`: whether the Definition pane shows the formal definition (states, alphabet, transitions, initial and final states).",
               "fieldName": "showFormalDefinition"
             },
             {
-              "name": "showTransitionsTable",
+              "name": "showtransitionstable",
               "type": {
-                "text": "string"
+                "text": "\"true\" | \"false\""
               },
               "default": "\"true\"",
-              "description": "If true, the widget allows viewing the automaton's transition table.",
+              "description": "`\"true\"` (default) or `\"false\"`: whether the Definition pane shows the transition table. With both panes `\"false\"` the Definition button is disabled.",
               "fieldName": "showTransitionsTable"
             },
             {
-              "name": "allowedTypes",
+              "name": "allowedtypes",
               "type": {
-                "text": "string[]"
+                "text": "(\"dfa\" | \"nfa\" | \"pda\")[]"
               },
               "default": "[\"dfa\", \"nfa\", \"pda\"]",
-              "description": "The types of automata that are allowed in the editor.",
+              "description": "Space-separated types that the type menu offers in edit mode and a JFLAP import accepts: `dfa`, `nfa`, `pda` (default all three). An empty value forbids switching. The type in the data block loads either way.",
               "fieldName": "allowedTypes"
             },
             {
-              "name": "allowedModes",
+              "name": "allowedmodes",
               "type": {
-                "text": "string[]"
+                "text": "(\"edit\" | \"simulate\")[]"
               },
               "default": "[\"edit\", \"simulate\"]",
-              "description": "The modes that are allowed in the editor.",
+              "description": "Space-separated modes learners may use: `edit`, `simulate` (default both). `simulate` alone makes a trace-only exercise.",
               "fieldName": "allowedModes"
             },
             {
-              "name": "allowedTransformations",
+              "name": "allowedtransformations",
               "type": {
-                "text": "string[]"
+                "text": "\"sink\"[]"
               },
               "default": "[\"sink\"]",
-              "description": "The transformations that are allowed in the editor.",
+              "description": "Space-separated transformations learners may apply: `sink` (complete a DFA with a sink state; the default). An empty value turns it off.",
               "fieldName": "allowedTransformations"
             }
           ],
@@ -780,6 +509,262 @@
             "name": "AutomatonOptions",
             "module": "/src/components/automaton-options"
           },
+          "signals": [
+            {
+              "name": "accepted",
+              "shape": "boolean",
+              "description": "True while the simulation panel shows that the automaton accepts the entered word (after Check, an animation or a step-by-step run); false otherwise, also after a reset. The test menu does not change it. Not stored in the document."
+            }
+          ],
+          "dataBlocks": [
+            {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "$id": "https://cdn.jsdelivr.net/npm/@webwriter/automaton@4/schemas/machine.schema.json",
+                "title": "Automaton machine",
+                "description": "The machine of a <webwriter-automaton>: its type, states and transitions, and optionally its alphabet and PDA starting stack. State ids and transition ids must each be unique, and transitions may only refer to existing states. Data that breaks these rules or this schema shows a data error, and the widget can then be neither edited nor simulated. The widget rewrites the block on every edit and drops keys it does not know.",
+                "type": "object",
+                "required": [
+                  "format",
+                  "version",
+                  "type",
+                  "states",
+                  "transitions"
+                ],
+                "properties": {
+                  "format": {
+                    "description": "Marks the format.",
+                    "const": "webwriter-automaton"
+                  },
+                  "version": {
+                    "description": "Version of the format.",
+                    "const": 1
+                  },
+                  "type": {
+                    "description": "`dfa`: deterministic finite automaton. It can only be simulated when every state has exactly one transition for every symbol of the alphabet (send missing symbols to a non-final sink state) and no rule reads ε. `nfa`: nondeterministic finite automaton, with ε-moves. `pda`: pushdown automaton, whose rules can change a stack. Runs follow ε-moves on their own, also after the last symbol.",
+                    "enum": [
+                      "dfa",
+                      "nfa",
+                      "pda"
+                    ]
+                  },
+                  "states": {
+                    "description": "The states.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/state"
+                    }
+                  },
+                  "transitions": {
+                    "description": "The arrows between states. Put all rules from one state to another into one transition.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/transition"
+                    }
+                  },
+                  "requiredAlphabet": {
+                    "description": "The input symbols. When given, the symbol field offers only these and not ε, so leave it out where learners write ε-rules; and a DFA needs a transition for each of them from every state, besides the symbols its rules read. Without it, the alphabet is the symbols the rules read.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "default": [],
+                    "examples": [
+                      [
+                        "a",
+                        "b"
+                      ]
+                    ]
+                  },
+                  "startingStack": {
+                    "description": "PDA only: the stack before each run, bottom first. Empty without it.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "default": [],
+                    "examples": [
+                      [
+                        "Z"
+                      ]
+                    ]
+                  }
+                },
+                "$defs": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "state": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "label",
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "id": {
+                        "$ref": "#/$defs/id",
+                        "description": "Unique among the states. Transitions refer to it in `from` and `to`."
+                      },
+                      "label": {
+                        "description": "The name in the circle, such as `q0`.",
+                        "type": "string"
+                      },
+                      "x": {
+                        "description": "Horizontal position of the centre in pixels.",
+                        "type": "number"
+                      },
+                      "y": {
+                        "description": "Vertical position of the centre in pixels; y grows downwards. States are circles of radius 25, so keep them 150 to 200 apart. Arrows run straight from centre to centre: put no state on the line between two states that a transition joins, so three states joined in a cycle form a triangle, not a row.",
+                        "type": "number"
+                      },
+                      "initial": {
+                        "description": "Whether runs start here; simulation needs exactly one initial state.",
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "final": {
+                        "description": "Whether the state accepts: a run accepts its word when it has read all of it and is in a final state. For a PDA the stack need not be empty.",
+                        "type": "boolean",
+                        "default": false
+                      }
+                    },
+                    "examples": [
+                      {
+                        "id": 0,
+                        "label": "q0",
+                        "x": 0,
+                        "y": 0,
+                        "initial": true
+                      }
+                    ]
+                  },
+                  "transition": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "from",
+                      "to",
+                      "rules"
+                    ],
+                    "properties": {
+                      "id": {
+                        "$ref": "#/$defs/id",
+                        "description": "Unique among the transitions; independent of the state ids."
+                      },
+                      "from": {
+                        "$ref": "#/$defs/id",
+                        "description": "`id` of the state the arrow leaves."
+                      },
+                      "to": {
+                        "$ref": "#/$defs/id",
+                        "description": "`id` of the state the arrow enters; the same as `from` for a loop."
+                      },
+                      "rules": {
+                        "description": "What the transition reads, one rule per symbol. The label lists them.",
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/rule"
+                        }
+                      },
+                      "bend": {
+                        "description": "Curves the arrow to the left of its direction, from -1 to 1; 0 is straight. Give 0.2 to both transitions of an opposite pair, so that they do not overlap. Loops ignore it.",
+                        "type": "number",
+                        "default": 0,
+                        "examples": [
+                          0.2
+                        ]
+                      },
+                      "loopAngle": {
+                        "description": "Where a loop sits on its state, in degrees clockwise from the top: 0 top, 90 right, 180 bottom, 270 left. Point it to a side where none of the state's other arrows leave or enter, or it covers their lines and labels: in a row of states, 0 or 180.",
+                        "type": "number",
+                        "default": 45
+                      }
+                    },
+                    "examples": [
+                      {
+                        "id": 0,
+                        "from": 0,
+                        "to": 1,
+                        "rules": [
+                          {
+                            "read": "a"
+                          },
+                          {
+                            "read": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rule": {
+                    "type": "object",
+                    "required": [
+                      "read"
+                    ],
+                    "properties": {
+                      "read": {
+                        "description": "The input symbol: one character, or \"\" for ε (NFA and PDA; a DFA reports it as an error). A symbol of several characters only matches in words written with ; between the symbols, such as `go;stop`.",
+                        "type": "string",
+                        "examples": [
+                          "a",
+                          ""
+                        ]
+                      },
+                      "stack": {
+                        "$ref": "#/$defs/stack"
+                      }
+                    },
+                    "examples": [
+                      {
+                        "read": "a",
+                        "stack": {
+                          "op": "push",
+                          "symbol": "A",
+                          "ifTop": "Z"
+                        }
+                      }
+                    ]
+                  },
+                  "stack": {
+                    "description": "PDA only; other types ignore it. The rule's stack operation. Without it, the rule keeps the stack (`none`).",
+                    "type": "object",
+                    "required": [
+                      "op"
+                    ],
+                    "properties": {
+                      "op": {
+                        "description": "`push`: puts `symbol` on top. `pop`: removes `symbol`; the rule applies only when it is on top. `none`: keeps the stack. `empty`: the rule applies only when the stack is empty; an ε-rule with `empty` into a final state gives acceptance by empty stack.",
+                        "enum": [
+                          "push",
+                          "pop",
+                          "none",
+                          "empty"
+                        ]
+                      },
+                      "symbol": {
+                        "description": "The stack symbol that `push` puts on top or `pop` removes; needed for both, ignored otherwise. Stack symbols need no declaration.",
+                        "type": "string",
+                        "default": ""
+                      },
+                      "ifTop": {
+                        "description": "The rule applies only when this symbol is on top; after a push it stays below the new symbol. It belongs here: an `ifTop` next to `read` is ignored.",
+                        "type": "string",
+                        "default": "",
+                        "examples": [
+                          "Z"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "The machine: its type, states and transitions, and optionally its alphabet and PDA starting stack."
+            }
+          ],
           "tagName": "webwriter-automaton",
           "customElement": true
         }

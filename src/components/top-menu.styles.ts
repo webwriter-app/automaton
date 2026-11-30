@@ -95,6 +95,11 @@ export const topMenuStyles = css`
         font-weight: var(--sl-font-weight-semibold);
     }
 
+    .topmenu__note {
+        margin-block-start: var(--sl-spacing-x-small);
+        color: var(--sl-color-warning-700);
+    }
+
     .definition-pane {
         position: absolute;
         inset-block-start: 58px;
