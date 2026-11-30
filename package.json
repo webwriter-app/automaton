@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/automaton",
-  "version": "4.2.2",
+  "version": "4.3.0",
   "repository": "https://github.com/webwriter-app/automaton",
   "description": "Design, visualize, and test finite automata and pushdown automata.",
   "keywords": [

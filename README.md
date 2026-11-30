@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Automaton (`@webwriter/automaton@4.2.2`)
-[License: MIT](LICENSE) · Version 4.2.2 · `npm install @webwriter/automaton`
+# Automaton (`@webwriter/automaton@4.3.0`)
+[License: MIT](LICENSE) · Version 4.3.0 · `npm install @webwriter/automaton`
 
 Design, visualize, and test finite automata and pushdown automata.
 <!-- webwriter:metadata:end -->
