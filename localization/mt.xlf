@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Dan it-tip ta’ awtomat mhuwiex permess f’dan il-widget.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>L-eżekuzzjoni waqfet wara wisq konfigurazzjonijiet bla riżultat. Iċċekkja jekk hemmx ċiklu ε li jibqa’ jżid simboli fuq il-munzell.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Mhux permess li żżid stati jew tranżizzjonijiet.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Mhux permess li tbiddel it-tranżizzjonijiet.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

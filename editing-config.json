@@ -299,14 +299,7 @@
       "ha": "Otomaton",
       "af": "Outomaat"
     },
-    "warningIgnorePattern": "development",
-    "importFormats": [
-      ".jff"
-    ],
-    "exportFormats": [
-      ".jff",
-      "image/svg+xml"
-    ]
+    "warningIgnorePattern": "development"
   },
   "./snippets/dfa-simple": {
     "label": {

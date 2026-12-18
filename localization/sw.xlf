@@ -417,6 +417,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Aina hii ya automaton hairuhusiwi kwenye wijeti hii.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Utekelezaji umesimama baada ya kujaribu mipangilio mingi sana bila matokeo. Angalia kama kuna mzunguko wa ε unaoendelea kuongeza vipengee kwenye rafu.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Hairuhusiwi kuongeza hali na mipito.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Hairuhusiwi kubadilisha mipito.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

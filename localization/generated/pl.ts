@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automat 
+          <span>Automat
           <sl-badge variant="success">akceptuje
-          </sl-badge> słowo 
+          </sl-badge> słowo
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automat 
+          <span>Automat
           <sl-badge variant="danger">odrzuca
-          </sl-badge> słowo 
+          </sl-badge> słowo
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Brakujące przejście dla 
+'h2e7f32ac617924d0': html`Brakujące przejście dla
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Wiele przejść dla 
+'h5130af20b6d54f05': html`Wiele przejść dla
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Napraw następujące błędy 
+'h56d667fd1fb9d47d': html`Napraw następujące błędy
           <sl-badge variant="danger">błędy
           </sl-badge> aby uruchomić symulację:
         `,
-'h6c2fe3d409d7ba36': html`Nie znaleziono prawidłowej ścieżki. Automat 
+'h6c2fe3d409d7ba36': html`Nie znaleziono prawidłowej ścieżki. Automat
           <sl-badge variant="danger">odrzuca
-          </sl-badge> słowo 
+          </sl-badge> słowo
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Kliknij dwukrotnie lub przytrzymaj, aby dodać węzeł`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Tryb przełączania (Ctrl+M)`,
 's93ef8405b9b83023': `Diagram stanów`,
 's94ede397ea7482ef': `Stany końcowe`,
+'s95188a7aedfcf343': `Nie można zmieniać przejść.`,
 's956c5a9fb7ee0b23': `Podręcznik`,
 's970d041a28d1067d': `Push`,
+'s9743ae66a33c61aa': `Wykonanie zatrzymano po zbyt wielu konfiguracjach bez wyniku. Sprawdź, czy cykl ε nie odkłada kolejnych symboli na stos.`,
 's9952d0dbf104795a': `Stan początkowy`,
 's9f4a96e81b296478': `Dodawanie przejścia metodą "przeciągnij i upuść`,
 'sa0a141a796a5b36a': `Zakręt`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definicja`,
 'sebb13b4e50b16dcc': `Połącz od góry`,
 'sed72ab193dd16a0a': `Symulacja została wstrzymana.`,
+'see1583c51558a666': `Nie można dodawać stanów ani przejść.`,
 'sf01fbe6cf8d14047': `Zdefiniuj alfabet przed uzupełnieniem DFA.`,
 'sf62fea3229bf87c8': `Pokaż definicję formalną`,
 'sf74f8907aaf4051a': `Tabela przejść`,

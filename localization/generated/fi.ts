@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automaatti 
+          <span>Automaatti
           <sl-badge variant="success">hyväksyy
-          </sl-badge> sanan 
+          </sl-badge> sanan
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automaatti 
+          <span>Automaatti
           <sl-badge variant="danger">hylkää
-          </sl-badge> sanan 
+          </sl-badge> sanan
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Puuttuva siirtymä 
+'h2e7f32ac617924d0': html`Puuttuva siirtymä
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Useita siirtymiä 
+'h5130af20b6d54f05': html`Useita siirtymiä
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Korjaa seuraavat asiat 
+'h56d667fd1fb9d47d': html`Korjaa seuraavat asiat
           <sl-badge variant="danger">virheet
           </sl-badge> simulaation suorittamiseksi:
         `,
-'h6c2fe3d409d7ba36': html`Kelvollista polkua ei löytynyt. Automaatti 
+'h6c2fe3d409d7ba36': html`Kelvollista polkua ei löytynyt. Automaatti
           <sl-badge variant="danger">hylkää
-          </sl-badge> sanan 
+          </sl-badge> sanan
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Lisää solmu kaksoisnapsauttamalla tai painamalla pitkään`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Vaihda tilaa (Ctrl+M)`,
 's93ef8405b9b83023': `Tilakaavio`,
 's94ede397ea7482ef': `Lopputilat`,
+'s95188a7aedfcf343': `Siirtymien muuttaminen ei ole sallittua.`,
 's956c5a9fb7ee0b23': `Manuaalinen`,
 's970d041a28d1067d': `Työnnä`,
+'s9743ae66a33c61aa': `Suoritus pysähtyi, koska kokoonpanoja syntyi liikaa ilman tulosta. Tarkista, lisääkö jokin ε-sykli jatkuvasti merkkejä pinoon.`,
 's9952d0dbf104795a': `Alkutila`,
 's9f4a96e81b296478': `Lisää siirtymä vetämällä ja pudottamalla`,
 'sa0a141a796a5b36a': `Bend`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Määritelmä`,
 'sebb13b4e50b16dcc': `Yhdistä ylhäältä`,
 'sed72ab193dd16a0a': `Simulaatio pysähtyi.`,
+'see1583c51558a666': `Tilojen ja siirtymien lisääminen ei ole sallittua.`,
 'sf01fbe6cf8d14047': `Määritä aakkosto ennen DFA:n täydentämistä.`,
 'sf62fea3229bf87c8': `Näytä virallinen määritelmä`,
 'sf74f8907aaf4051a': `Siirtymätaulukko`,

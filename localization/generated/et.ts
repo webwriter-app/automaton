@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automaat 
+          <span>Automaat
           <sl-badge variant="success">võtab vastu
-          </sl-badge> sõna 
+          </sl-badge> sõna
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automaat 
+          <span>Automaat
           <sl-badge variant="danger">lükkab tagasi
-          </sl-badge> sõna 
+          </sl-badge> sõna
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Puuduv üleminek 
+'h2e7f32ac617924d0': html`Puuduv üleminek
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Mitme ülemineku jaoks 
+'h5130af20b6d54f05': html`Mitme ülemineku jaoks
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Palun parandage järgmine asi 
+'h56d667fd1fb9d47d': html`Palun parandage järgmine asi
           <sl-badge variant="danger">vead
           </sl-badge> simulatsiooni käivitamiseks:
         `,
-'h6c2fe3d409d7ba36': html`Ei leitud kehtivat teekonda. Automaat 
+'h6c2fe3d409d7ba36': html`Ei leitud kehtivat teekonda. Automaat
           <sl-badge variant="danger">lükkab tagasi
-          </sl-badge> sõna 
+          </sl-badge> sõna
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Sõlme lisamiseks tee topeltklõps või vajuta pikalt`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Režiimi vahetamine (Ctrl+M)`,
 's93ef8405b9b83023': `Olekudiagramm`,
 's94ede397ea7482ef': `Lõppolekud`,
+'s95188a7aedfcf343': `Üleminekuid ei tohi muuta.`,
 's956c5a9fb7ee0b23': `Käsitsi`,
 's970d041a28d1067d': `Push`,
+'s9743ae66a33c61aa': `Täitmine peatati, sest konfiguratsioone tekkis tulemuseta liiga palju. Kontrolli, kas mõni ε-tsükkel lisab pidevalt sümboleid pinu tippu.`,
 's9952d0dbf104795a': `Algolek`,
 's9f4a96e81b296478': `Ülemineku lisamine lohistamise teel`,
 'sa0a141a796a5b36a': `Bend`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Määratlus`,
 'sebb13b4e50b16dcc': `Ühenda ülalt`,
 'sed72ab193dd16a0a': `Simulatsioon peatus.`,
+'see1583c51558a666': `Olekuid ja üleminekuid ei tohi lisada.`,
 'sf01fbe6cf8d14047': `Enne DFA täiendamist määra tähestik.`,
 'sf62fea3229bf87c8': `Näita ametlikku määratlust`,
 'sf74f8907aaf4051a': `Üleminekutabel`,

@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automatul 
+          <span>Automatul
           <sl-badge variant="success">acceptă
-          </sl-badge> cuvântul 
+          </sl-badge> cuvântul
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automatul 
+          <span>Automatul
           <sl-badge variant="danger">respinge
-          </sl-badge> cuvântul 
+          </sl-badge> cuvântul
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Lipsește tranziția pentru 
+'h2e7f32ac617924d0': html`Lipsește tranziția pentru
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Tranziții multiple pentru 
+'h5130af20b6d54f05': html`Tranziții multiple pentru
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Vă rugăm să corectați următoarele 
+'h56d667fd1fb9d47d': html`Vă rugăm să corectați următoarele
           <sl-badge variant="danger">erori
           </sl-badge> pentru a rula simularea:
         `,
-'h6c2fe3d409d7ba36': html`Nu s-a găsit nicio cale validă. Automatul 
+'h6c2fe3d409d7ba36': html`Nu s-a găsit nicio cale validă. Automatul
           <sl-badge variant="danger">respinge
-          </sl-badge> cuvântul 
+          </sl-badge> cuvântul
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Fă dublu clic sau apasă lung pentru a adăuga un nod`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Schimbarea modului (Ctrl+M)`,
 's93ef8405b9b83023': `Diagramă de stări`,
 's94ede397ea7482ef': `Stări finale`,
+'s95188a7aedfcf343': `Nu este permisă modificarea tranzițiilor.`,
 's956c5a9fb7ee0b23': `Manual`,
 's970d041a28d1067d': `Împingeți`,
+'s9743ae66a33c61aa': `Execuția s-a oprit după prea multe configurații fără rezultat. Verifică dacă există un ciclu ε care adaugă mereu simboluri în stivă.`,
 's9952d0dbf104795a': `Stare inițială`,
 's9f4a96e81b296478': `Adăugați tranziția prin glisare și fixare`,
 'sa0a141a796a5b36a': `Îndoire`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definiție`,
 'sebb13b4e50b16dcc': `Conectează din partea de sus`,
 'sed72ab193dd16a0a': `Simulația a făcut o pauză.`,
+'see1583c51558a666': `Nu este permisă adăugarea de stări sau tranziții.`,
 'sf01fbe6cf8d14047': `Definește un alfabet înainte de a completa DFA-ul.`,
 'sf62fea3229bf87c8': `Afișați definiția formală`,
 'sf74f8907aaf4051a': `Tabel de tranziții`,

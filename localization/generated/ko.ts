@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>오토마톤 
+          <span>오토마톤
           <sl-badge variant="success">수락
-          </sl-badge> 단어 
+          </sl-badge> 단어
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>오토마톤 
+          <span>오토마톤
           <sl-badge variant="danger">거부
-          </sl-badge> 단어 
+          </sl-badge> 단어
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`누락된 전환 
+'h2e7f32ac617924d0': html`누락된 전환
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`다음에 대한 다중 전환 
+'h5130af20b6d54f05': html`다음에 대한 다중 전환
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`다음을 수정하세요. 
+'h56d667fd1fb9d47d': html`다음을 수정하세요.
           <sl-badge variant="danger">오류
           </sl-badge> 를 수정하여 시뮬레이션을 실행하세요:
         `,
-'h6c2fe3d409d7ba36': html`유효한 경로를 찾을 수 없습니다. 오토마톤 
+'h6c2fe3d409d7ba36': html`유효한 경로를 찾을 수 없습니다. 오토마톤
           <sl-badge variant="danger">거부
-          </sl-badge> 단어 
+          </sl-badge> 단어
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `노드를 추가하려면 두 번 클릭/길게 탭하세요.`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `모드 전환(Ctrl+M)`,
 's93ef8405b9b83023': `자동화 상태의 다이어그램`,
 's94ede397ea7482ef': `오토마톤의 최종 상태`,
+'s95188a7aedfcf343': `전이를 변경할 수 없습니다.`,
 's956c5a9fb7ee0b23': `매뉴얼`,
 's970d041a28d1067d': `푸시`,
+'s9743ae66a33c61aa': `결과 없이 너무 많은 구성을 거쳐 실행을 중지했습니다. 스택에 기호를 계속 넣는 ε 순환이 있는지 확인하세요.`,
 's9952d0dbf104795a': `오토마톤의 초기 상태`,
 's9f4a96e81b296478': `드래그 앤 드롭으로 전환 추가`,
 'sa0a141a796a5b36a': `Bend`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `정의`,
 'sebb13b4e50b16dcc': `상단에서 연결`,
 'sed72ab193dd16a0a': `시뮬레이션이 일시 중지되었습니다.`,
+'see1583c51558a666': `상태나 전이를 추가할 수 없습니다.`,
 'sf01fbe6cf8d14047': `DFA를 완료하기 전에 알파벳을 정의하십시오.`,
 'sf62fea3229bf87c8': `공식 정의 표시`,
 'sf74f8907aaf4051a': `전환 테이블`,

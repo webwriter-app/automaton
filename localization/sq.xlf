@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Ky lloj automati nuk lejohet në këtë miniaplikacion.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Ekzekutimi u ndal pas shumë konfigurimeve pa rezultat. Kontrollo nëse ndonjë cikël ε vazhdon të shtojë simbole në stivë.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Nuk lejohet shtimi i gjendjeve dhe kalimeve.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Nuk lejohet ndryshimi i kalimeve.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

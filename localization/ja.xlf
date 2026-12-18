@@ -568,6 +568,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>この種類のオートマトンは、このウィジェットでは使用できません。</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>構成の数が上限を超えても結果が得られなかったため、実行を停止しました。スタックに記号を追加し続ける ε 閉路がないか確認してください。</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>状態や遷移の追加は許可されていません。</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>遷移の変更は許可されていません。</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

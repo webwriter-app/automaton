@@ -156,7 +156,7 @@ describe("PDA stack", function () {
 			const label = () => widget.shadowRoot!.querySelector(".mode_switch__label")!.textContent!.trim();
 			await until(() => label() === "Bearbeiten", "German labels show");
 			assert.equal(root.querySelector(".pda__stack-title")!.textContent, "Stapel");
-			const sinkLabel = () => (widget.options as unknown as Record<string, { label: string }>).sinkStateEnabled.label;
+			const sinkLabel = () => widget.options.editing.controls.sinkStateEnabled.label;
 			assert.equal(sinkLabel(), "Fangzustand aktivieren");
 			let changes = 0;
 			widget.addEventListener("optionschange", () => changes++);

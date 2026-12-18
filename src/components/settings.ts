@@ -1,5 +1,4 @@
-import type { MsgFn } from '@lit/localize';
-import type { Declared, OptionDeclaration, OptionGroupDeclaration } from '@webwriter/lit';
+import type { Options } from '@webwriter/lit';
 import type { AutomatonComponent, AutomatonType } from '../widgets/webwriter-automaton';
 import { DFA } from './automata/dfa';
 import { sinkStateStatus } from './transformations/sink-state';
@@ -69,7 +68,7 @@ export class Settings {
     }
 }
 
-export function drawerActions(widget: AutomatonComponent) {
+function editingButtons(widget: AutomatonComponent) {
     const { msg } = widget;
     const changeType = (type: AutomatonType, label: string) => {
         const { automaton, allowedTypes, mode } = widget;
@@ -80,91 +79,98 @@ export function drawerActions(widget: AutomatonComponent) {
         const losesStackOperations = !hidden && !disabled && automaton.type === 'pda' && type !== 'pda' &&
             automaton.transitions.get().some(edge => edge.stackOperations?.some(op => op.operation !== 'none' || op.condition));
         return {
-            label: { _: label }, group: 'editing', buttonGroup: 'automaton-type', hidden, disabled,
-            disabledReason: reason === undefined ? undefined : { _: reason },
+            type: 'button' as const, label, buttonGroup: 'automaton-type', hidden, disabled: reason ?? false,
             confirm: losesStackOperations ? { _: msg('Switching away from PDA removes its stack operations. Continue?') } : undefined,
         };
     };
 
     return {
-        get completeDfaWithSink() {
-            const reason = widget.settings.sinkDisabledReason;
-            return {
-                label: { _: msg('Complete DFA with sink') }, group: 'editing',
-                disabled: reason !== undefined,
-                disabledReason: reason === undefined ? undefined : { _: reason },
-            };
+        completeDfaWithSink: {
+            type: 'button' as const, label: msg('Complete DFA with sink'), disabled: widget.settings.sinkDisabledReason ?? false,
         },
-        get switchToDfa() { return changeType('dfa', msg('Switch to DFA')); },
-        get switchToNfa() { return changeType('nfa', msg('Switch to NFA')); },
-        get switchToPda() { return changeType('pda', msg('Switch to PDA')); },
+        switchToDfa: changeType('dfa', msg('Switch to DFA')),
+        switchToNfa: changeType('nfa', msg('Switch to NFA')),
+        switchToPda: changeType('pda', msg('Switch to PDA')),
     };
 }
 
-type Widget = { msg: MsgFn };
+export function options(widget: AutomatonComponent) {
+    const targetLabels = {
+        node: widget.msg('Nodes'),
+        edge: widget.msg('Transitions'),
+        stack: widget.msg('Stack'),
+    };
+    const actionLabels = {
+        add: widget.msg('Add'),
+        delete: widget.msg('Delete'),
+        change: widget.msg('Change'),
+    };
 
-export const optionGroups = {
-    editing: { label: (widget: Widget) => widget.msg('Editing'), collapsible: true },
-    view: { label: (widget: Widget) => widget.msg('View'), collapsible: true },
-    automation: { label: (widget: Widget) => widget.msg('Automation'), collapsible: true },
-} satisfies Record<string, Declared<OptionGroupDeclaration>>;
-
-const targetLabels = {
-    node: (widget: Widget) => widget.msg('Nodes'),
-    edge: (widget: Widget) => widget.msg('Transitions'),
-    stack: (widget: Widget) => widget.msg('Stack'),
-};
-const actionLabels = {
-    add: (widget: Widget) => widget.msg('Add'),
-    delete: (widget: Widget) => widget.msg('Delete'),
-    change: (widget: Widget) => widget.msg('Change'),
-};
-
-export const options = {
-    selectedPermissions: {
-        type: 'select', multiple: true, attribute: false, group: 'editing', control: 'tree',
-        label: (widget: Widget) => widget.msg('Permissions'),
-        options: permissionTargets.map(target => ({
-            label: targetLabels[target],
-            children: permissionActions.map(({ id }) => ({
-                value: `${target}-${id}`, label: actionLabels[id],
-            })),
-        })),
-    },
-    allowedTypeOptions: {
-        type: 'select', multiple: true, attribute: false, group: 'editing',
-        label: (widget: Widget) => widget.msg('Automaton Types'),
-        options: [
-            { value: 'nfa', label: (widget: Widget) => widget.msg('NFA') },
-            { value: 'dfa', label: (widget: Widget) => widget.msg('DFA') },
-            { value: 'pda', label: (widget: Widget) => widget.msg('PDA') },
-        ],
-    },
-    sinkStateEnabled: {
-        type: Boolean, control: 'switch', attribute: false, group: 'editing',
-        label: (widget: Widget) => widget.msg('Enable sink state'),
-    },
-    allowedModeOptions: {
-        type: 'select', multiple: true, attribute: false, group: 'view',
-        label: (widget: Widget) => widget.msg('Allowed modes'),
-        options: [
-            { value: 'edit', label: (widget: Widget) => widget.msg('Edit') },
-            { value: 'simulate', label: (widget: Widget) => widget.msg('Simulate') },
-        ],
-    },
-    helpEnabled: {
-        type: Boolean, control: 'switch', attribute: false, group: 'view',
-        label: (widget: Widget) => widget.msg('Show Help'),
-    },
-    formalDefinitionEnabled: {
-        type: Boolean, control: 'switch', attribute: false, group: 'view',
-        label: (widget: Widget) => widget.msg('Show Formal Definition'),
-    },
-    transitionsTableEnabled: {
-        type: Boolean, control: 'switch', attribute: false, group: 'view',
-        label: (widget: Widget) => widget.msg('Show Transitions Table'),
-    },
-    testLanguage: { type: String, group: 'automation', label: (widget: Widget) => widget.msg('Test Language') },
-    testWordsInput: { type: String, attribute: false, group: 'automation', label: (widget: Widget) => widget.msg('Test Words') },
-    forcedAlphabetInput: { type: String, attribute: false, group: 'automation', label: (widget: Widget) => widget.msg('Predefined Alphabet') },
-} satisfies Record<string, Declared<OptionDeclaration>>;
+    return {
+        editing: {
+            label: widget.msg('Editing'),
+            open: true,
+            controls: {
+                selectedPermissions: {
+                    type: 'tree', attribute: false,
+                    label: widget.msg('Permissions'),
+                    options: permissionTargets.map(target => ({
+                        label: targetLabels[target],
+                        children: permissionActions.map(({ id }) => ({
+                            value: `${target}-${id}`, label: actionLabels[id],
+                        })),
+                    })),
+                },
+                allowedTypeOptions: {
+                    type: 'select', multiple: true, attribute: false,
+                    label: widget.msg('Automaton Types'),
+                    options: [
+                        { value: 'nfa', label: widget.msg('NFA') },
+                        { value: 'dfa', label: widget.msg('DFA') },
+                        { value: 'pda', label: widget.msg('PDA') },
+                    ],
+                },
+                sinkStateEnabled: {
+                    type: 'switch', attribute: false,
+                    label: widget.msg('Enable sink state'),
+                },
+                ...editingButtons(widget),
+            },
+        },
+        view: {
+            label: widget.msg('View'),
+            open: true,
+            controls: {
+                allowedModeOptions: {
+                    type: 'select', multiple: true, attribute: false,
+                    label: widget.msg('Allowed modes'),
+                    options: [
+                        { value: 'edit', label: widget.msg('Edit') },
+                        { value: 'simulate', label: widget.msg('Simulate') },
+                    ],
+                },
+                helpEnabled: {
+                    type: 'switch', attribute: false,
+                    label: widget.msg('Show Help'),
+                },
+                formalDefinitionEnabled: {
+                    type: 'switch', attribute: false,
+                    label: widget.msg('Show Formal Definition'),
+                },
+                transitionsTableEnabled: {
+                    type: 'switch', attribute: false,
+                    label: widget.msg('Show Transitions Table'),
+                },
+            },
+        },
+        automation: {
+            label: widget.msg('Automation'),
+            open: true,
+            controls: {
+                testLanguage: { type: 'text', label: widget.msg('Test Language') },
+                testWordsInput: { type: 'text', attribute: false, label: widget.msg('Test Words') },
+                forcedAlphabetInput: { type: 'text', attribute: false, label: widget.msg('Predefined Alphabet') },
+            },
+        },
+    } satisfies Options;
+}

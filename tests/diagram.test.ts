@@ -44,6 +44,15 @@ async function select(widget: Widget, root: ParentNode, id: number) {
 	return node;
 }
 const transitionsOf = (widget: Widget): { from: number; to: number; rules: unknown[]; bend?: number }[] => dataOf(widget).transitions;
+function transactionLog(widget: Widget) {
+	const log: string[] = [];
+	widget.addEventListener("ww-transaction", (event: Event) => {
+		log.push("start");
+		const { signal } = (event as CustomEvent<{ signal: AbortSignal }>).detail;
+		signal.addEventListener("abort", () => log.push("end"), { once: true });
+	});
+	return log;
+}
 const statesOf = (widget: Widget): { id: number; x: number; y: number; label: string; initial?: boolean }[] => dataOf(widget).states;
 /** A press and release, twice in a row: the scene reports a double click on the background from these. */
 async function dblclick(target: EventTarget, at: { clientX: number; clientY: number }) {
@@ -77,9 +86,7 @@ describe("Diagram on Scene", function () {
 
 			it("dragging a state moves it and writes its position as one undo step", async function () {
 				const { widget, root } = await mountDiagram({ editor });
-				const log: string[] = [];
-				widget.addEventListener("ww-transactionstart", () => log.push("start"));
-				widget.addEventListener("ww-transactionend", () => log.push("end"));
+				const log = transactionLog(widget);
 				const node = stateOf(root, 2);
 				const at = point(node);
 				const scale = widget.viewport!.scale;
@@ -326,9 +333,7 @@ describe("Diagram on Scene", function () {
 			const { widget, root } = await mountDiagram({ editor: true });
 			const node = await select(widget, root, 2);
 			node.focus();
-			const log: string[] = [];
-			widget.addEventListener("ww-transactionstart", () => log.push("start"));
-			widget.addEventListener("ww-transactionend", () => log.push("end"));
+			const log = transactionLog(widget);
 			key(node, "ArrowRight");
 			key(node, "ArrowRight");
 			node.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowRight", bubbles: true, composed: true }));

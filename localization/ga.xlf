@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Ní cheadaítear an cineál seo uathmheaisín sa ghiuirléid seo.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Stop an rith i ndiaidh an iomarca cumraíochtaí gan toradh. Seiceáil an bhfuil timthriall ε ann a chuireann siombailí ar an gcruach arís agus arís eile.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Ní cheadaítear staideanna ná aistrithe a chur leis.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Ní cheadaítear aistrithe a athrú.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

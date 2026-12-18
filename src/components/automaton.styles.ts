@@ -351,7 +351,7 @@ const baseStyles = css`
     }
 
     .mode_switch__buttons button[aria-pressed="true"] {
-        background: var(--sl-color-primary-600);
+        background: var(--sl-color-primary-700);
         color: var(--sl-color-neutral-0);
     }
 

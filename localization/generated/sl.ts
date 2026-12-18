@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Avtomat 
+          <span>Avtomat
           <sl-badge variant="success">sprejema
-          </sl-badge> besedo 
+          </sl-badge> besedo
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Avtomat 
+          <span>Avtomat
           <sl-badge variant="danger">zavrne
-          </sl-badge> besedo 
+          </sl-badge> besedo
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Manjkajoči prehod za 
+'h2e7f32ac617924d0': html`Manjkajoči prehod za
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Več prehodov za 
+'h5130af20b6d54f05': html`Več prehodov za
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Prosimo, popravite naslednje 
+'h56d667fd1fb9d47d': html`Prosimo, popravite naslednje
           <sl-badge variant="danger">napake
           </sl-badge> za zagon simulacije:
         `,
-'h6c2fe3d409d7ba36': html`Ni bila najdena veljavna pot. Avtomat 
+'h6c2fe3d409d7ba36': html`Ni bila najdena veljavna pot. Avtomat
           <sl-badge variant="danger">zavrne
-          </sl-badge> besedo 
+          </sl-badge> besedo
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Z dvoklikom ali dolgim pritiskom dodajte vozlišče`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Preklopni način (Ctrl+M)`,
 's93ef8405b9b83023': `Diagram stanj`,
 's94ede397ea7482ef': `Končna stanja`,
+'s95188a7aedfcf343': `Spreminjanje prehodov ni dovoljeno.`,
 's956c5a9fb7ee0b23': `Priročnik`,
 's970d041a28d1067d': `Push`,
+'s9743ae66a33c61aa': `Izvajanje se je ustavilo po preveč konfiguracijah brez rezultata. Preveri, ali kakšen ε-cikel nenehno dodaja simbole na sklad.`,
 's9952d0dbf104795a': `Začetno stanje`,
 's9f4a96e81b296478': `Dodajanje prehoda z vlečenjem in spuščanjem`,
 'sa0a141a796a5b36a': `Bend`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Opredelitev`,
 'sebb13b4e50b16dcc': `Poveži od zgoraj`,
 'sed72ab193dd16a0a': `Simulacija se je ustavila.`,
+'see1583c51558a666': `Dodajanje stanj in prehodov ni dovoljeno.`,
 'sf01fbe6cf8d14047': `Pred dopolnitvijo DFA določite abecedo.`,
 'sf62fea3229bf87c8': `Prikaži uradno opredelitev`,
 'sf74f8907aaf4051a': `Tabela prehodov`,

@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Tiện ích này không cho phép loại ôtômat này.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Quá trình chạy đã dừng vì đã kiểm tra quá nhiều cấu hình mà không có kết quả. Hãy kiểm tra xem có chu trình ε nào liên tục đẩy phần tử vào ngăn xếp hay không.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Không được phép thêm trạng thái và phép chuyển.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Không được phép thay đổi phép chuyển.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

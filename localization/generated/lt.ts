@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automatas 
+          <span>Automatas
           <sl-badge variant="success">priima
-          </sl-badge> žodį 
+          </sl-badge> žodį
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automatas 
+          <span>Automatas
           <sl-badge variant="danger">atmeta
-          </sl-badge> žodį 
+          </sl-badge> žodį
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Trūkstamas perėjimas 
+'h2e7f32ac617924d0': html`Trūkstamas perėjimas
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Keli perėjimai 
+'h5130af20b6d54f05': html`Keli perėjimai
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Prašome ištaisyti šiuos dalykus 
+'h56d667fd1fb9d47d': html`Prašome ištaisyti šiuos dalykus
           <sl-badge variant="danger">klaidas
           </sl-badge> kad galėtumėte paleisti modeliavimą:
         `,
-'h6c2fe3d409d7ba36': html`Nerastas galiojantis kelias. Automatas 
+'h6c2fe3d409d7ba36': html`Nerastas galiojantis kelias. Automatas
           <sl-badge variant="danger">atmeta
-          </sl-badge> žodį 
+          </sl-badge> žodį
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Dukart spustelėkite arba palaikykite paspaudę, kad pridėtumėte mazgą`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Režimo perjungimas (Ctrl+M)`,
 's93ef8405b9b83023': `Būsenų diagrama`,
 's94ede397ea7482ef': `Galutinės būsenos`,
+'s95188a7aedfcf343': `Negalima keisti perėjimų.`,
 's956c5a9fb7ee0b23': `Rankinis`,
 's970d041a28d1067d': `Push`,
+'s9743ae66a33c61aa': `Vykdymas sustabdytas, nes susidarė per daug konfigūracijų be rezultato. Patikrink, ar ε ciklas nuolat nededa simbolių į dėklą.`,
 's9952d0dbf104795a': `Pradinė būsena`,
 's9f4a96e81b296478': `Pridėti perėjimą vilkdami ir nuleisdami`,
 'sa0a141a796a5b36a': `Lenkimas`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Apibrėžimas`,
 'sebb13b4e50b16dcc': `Jungti iš viršaus`,
 'sed72ab193dd16a0a': `Simuliacija sustojo.`,
+'see1583c51558a666': `Negalima pridėti būsenų ir perėjimų.`,
 'sf01fbe6cf8d14047': `Prieš papildydami DFA apibrėžkite abėcėlę.`,
 'sf62fea3229bf87c8': `Rodyti formalią apibrėžtį`,
 'sf74f8907aaf4051a': `Perėjimų lentelė`,

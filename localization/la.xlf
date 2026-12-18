@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Hoc genus automati in hoc instrumento non licet.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Executio substitit quod nimis multae configurationes sine exitu examinatae sunt. Vide num sit cyclus ε qui elementa continenter acervo addat.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Status et transitus addere non licet.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Transitus mutare non licet.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

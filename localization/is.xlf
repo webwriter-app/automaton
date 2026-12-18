@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Þessi gerð sjálfvirknivélar er ekki leyfð í þessari græju.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Keyrslan stöðvaðist eftir of margar stillingar án niðurstöðu. Athugaðu hvort ε-lykkja bæti í sífellu táknum á staflann.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Ekki er heimilt að bæta við stöðum eða færslum.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Ekki er heimilt að breyta færslum.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

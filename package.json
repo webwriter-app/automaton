@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/automaton",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "repository": "https://github.com/webwriter-app/automaton",
   "description": "Design, visualize, and test finite automata and pushdown automata.",
   "keywords": [
@@ -18,9 +18,6 @@
     "widget-themeable",
     "widget-printable",
     "widget-stateful",
-    "widget-configurable",
-    "widget-reactive",
-    "widget-testable",
     "automaton",
     "DFA",
     "NFA",
@@ -138,8 +135,8 @@
     "@lit/localize": "^0.12.2",
     "@shoelace-style/shoelace": "^2.20.1",
     "@tabler/icons": "^3.53.0",
-    "@webwriter/lit": "^3.4.0",
-    "@webwriter/widget": "^1.6.0",
+    "@webwriter/lit": "^4.0.0",
+    "@webwriter/widget": "^2.0.0",
     "lit": "^3.3.3",
     "pixi.js": "^8.23.0",
     "randexp": "^0.6.1"
@@ -147,7 +144,7 @@
   "devDependencies": {
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@webwriter/build": "^1.15.0",
+    "@webwriter/build": "^2.0.0",
     "chai": "^6.3.0",
     "mocha": "^12.0.3",
     "typescript": "^7.0.2"

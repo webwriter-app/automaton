@@ -1,7 +1,7 @@
 import { PropertyValues, TemplateResult, html } from 'lit';
 import { property, query, state } from 'lit/decorators.js';
 
-import '@shoelace-style/shoelace/dist/themes/light.css';
+import '@webwriter/lit/shoelace.css';
 import SlButton from '@shoelace-style/shoelace/dist/components/button/button.component.js';
 import SlIcon from '@shoelace-style/shoelace/dist/components/icon/icon.component.js';
 import SlBadge from '@shoelace-style/shoelace/dist/components/badge/badge.component.js';

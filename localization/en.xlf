@@ -188,6 +188,18 @@
 <trans-unit id="se06ad3e4a4e4639d">
   <source>This automaton type is not allowed in this widget.</source>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Adding states and transitions is not permitted.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Changing transitions is not permitted.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automāts 
+          <span>Automāts
           <sl-badge variant="success">pieņem
-          </sl-badge> vārdu 
+          </sl-badge> vārdu
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automāts 
+          <span>Automāts
           <sl-badge variant="danger">noraida
-          </sl-badge> vārdu 
+          </sl-badge> vārdu
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Trūkstošā pāreja 
+'h2e7f32ac617924d0': html`Trūkstošā pāreja
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Vairākas pārejas 
+'h5130af20b6d54f05': html`Vairākas pārejas
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Lūdzu, salabojiet šādu 
+'h56d667fd1fb9d47d': html`Lūdzu, salabojiet šādu
           <sl-badge variant="danger">kļūdas
           </sl-badge> lai palaistu simulāciju:
         `,
-'h6c2fe3d409d7ba36': html`Nav atrasts derīgs ceļš. Automāts 
+'h6c2fe3d409d7ba36': html`Nav atrasts derīgs ceļš. Automāts
           <sl-badge variant="danger">noraida
-          </sl-badge> vārdu 
+          </sl-badge> vārdu
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Veiciet dubultklikšķi vai turiet nospiestu, lai pievienotu mezglu`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Režīma pārslēgšana (Ctrl+M)`,
 's93ef8405b9b83023': `Stāvokļu diagramma`,
 's94ede397ea7482ef': `Beigu stāvokļi`,
+'s95188a7aedfcf343': `Nav atļauts mainīt pārejas.`,
 's956c5a9fb7ee0b23': `Rokasgrāmata`,
 's970d041a28d1067d': `Push`,
+'s9743ae66a33c61aa': `Izpilde tika apturēta pēc pārāk daudzām konfigurācijām bez rezultāta. Pārbaudi, vai kāds ε-cikls nepārtraukti nepievieno simbolus stekam.`,
 's9952d0dbf104795a': `Sākuma stāvoklis`,
 's9f4a96e81b296478': `Pārejas pievienošana, velkot un nometot`,
 'sa0a141a796a5b36a': `Bend`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definīcija`,
 'sebb13b4e50b16dcc': `Savienot no augšas`,
 'sed72ab193dd16a0a': `Simulācija apstājās.`,
+'see1583c51558a666': `Nav atļauts pievienot stāvokļus un pārejas.`,
 'sf01fbe6cf8d14047': `Pirms DFA papildināšanas definējiet alfabētu.`,
 'sf62fea3229bf87c8': `Rādīt formālo definīciju`,
 'sf74f8907aaf4051a': `Pāreju tabula`,
