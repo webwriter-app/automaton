@@ -568,6 +568,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Denne type automat er ikke tilladt i denne widget.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Kørslen stoppede efter for mange konfigurationer uden resultat. Se efter en ε-cyklus, der hele tiden lægger symboler på stakken.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Du må ikke tilføje tilstande eller overgange.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Du må ikke ændre overgange.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

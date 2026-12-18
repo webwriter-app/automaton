@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automaten 
+          <span>Automaten
           <sl-badge variant="success">accepterer
-          </sl-badge> ordet 
+          </sl-badge> ordet
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automaten 
+          <span>Automaten
           <sl-badge variant="danger">afviser
-          </sl-badge> ordet 
+          </sl-badge> ordet
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Manglende overgang for 
+'h2e7f32ac617924d0': html`Manglende overgang for
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Flere overgange til 
+'h5130af20b6d54f05': html`Flere overgange til
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Ret venligst følgende 
+'h56d667fd1fb9d47d': html`Ret venligst følgende
           <sl-badge variant="danger">fejl
           </sl-badge> for at køre simuleringen:
         `,
-'h6c2fe3d409d7ba36': html`Ingen gyldig sti fundet. Automaten 
+'h6c2fe3d409d7ba36': html`Ingen gyldig sti fundet. Automaten
           <sl-badge variant="danger">afviser
-          </sl-badge> ordet 
+          </sl-badge> ordet
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Dobbeltklik eller tryk og hold for at tilføje et knudepunkt`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Skift tilstand (Ctrl+M)`,
 's93ef8405b9b83023': `Tilstandsdiagram`,
 's94ede397ea7482ef': `Sluttilstande`,
+'s95188a7aedfcf343': `Du må ikke ændre overgange.`,
 's956c5a9fb7ee0b23': `Manuel`,
 's970d041a28d1067d': `Skubbe`,
+'s9743ae66a33c61aa': `Kørslen stoppede efter for mange konfigurationer uden resultat. Se efter en ε-cyklus, der hele tiden lægger symboler på stakken.`,
 's9952d0dbf104795a': `Starttilstand`,
 's9f4a96e81b296478': `Tilføj overgang ved at trække og slippe`,
 'sa0a141a796a5b36a': `Bøjning`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definition`,
 'sebb13b4e50b16dcc': `Forbind fra toppen`,
 'sed72ab193dd16a0a': `Simulation holdt pause.`,
+'see1583c51558a666': `Du må ikke tilføje tilstande eller overgange.`,
 'sf01fbe6cf8d14047': `Angiv et alfabet, før du fuldstændiggør DFA'en.`,
 'sf62fea3229bf87c8': `Vis formel definition`,
 'sf74f8907aaf4051a': `Overgangstabel`,

@@ -1,4 +1,5 @@
 /// <reference types="mocha" />
+import { widgetControls } from "@webwriter/widget/widget-options";
 import "mocha/mocha.js";
 import { getMochaConfig } from "@webwriter/build/test";
 import { assert } from "chai";
@@ -245,7 +246,7 @@ describe("Simulation Tests", () => {
 			widget.sinkStateEnabled = false;
 			await widget.updateComplete;
 			assert.isNull(sinkButton());
-			assert.isTrue(widget.actions.completeDfaWithSink.disabled);
+			assert.equal(typeof widget.options.editing.controls.completeDfaWithSink.disabled, "string");
 			widget.sinkStateEnabled = true;
 			await widget.updateComplete;
 			await addSink();
@@ -524,16 +525,16 @@ describe("Simulation Tests", () => {
 			assert.deepEqual(widget.allowedTypeOptions, ["dfa", "nfa"]);
 			assert.deepEqual(widget.allowedModeOptions, ["edit", "simulate"]);
 			assert.isTrue(widget.sinkStateEnabled);
-			assert.equal(AutomatonComponent.options.sinkStateEnabled.type, Boolean);
+			assert.equal(widget.options.editing.controls.sinkStateEnabled.type, "switch");
 			assert.isFalse(widget.helpEnabled);
 			assert.equal(widget.testWordsInput, "a,ab");
 			assert.equal(widget.forcedAlphabetInput, "a,b");
-			assert.containsAllKeys(AutomatonComponent.options, [
+			assert.containsAllKeys(widgetControls(widget).fields, [
 				"selectedPermissions", "allowedTypeOptions", "sinkStateEnabled",
 				"allowedModeOptions", "helpEnabled", "formalDefinitionEnabled", "transitionsTableEnabled",
 				"testLanguage", "testWordsInput", "forcedAlphabetInput",
 			]);
-			assert.notProperty(AutomatonComponent.options, "verbose");
+			assert.notProperty(widgetControls(widget).fields, "verbose");
 			assert.isTrue(widget.verbose);
 			widget.removeAttribute("verbose");
 
@@ -586,44 +587,44 @@ describe("Simulation Tests", () => {
 			const widget = document.createElement("webwriter-automaton") as AutomatonComponent;
 			document.body.append(widget);
 			await widget.updateComplete;
-			assert.isTrue(widget.actions.completeDfaWithSink.disabled);
-			assert.include(widget.actions.completeDfaWithSink.disabledReason?._, "Add a state");
+			assert.equal(typeof widget.options.editing.controls.completeDfaWithSink.disabled, "string");
+			assert.include(widget.options.editing.controls.completeDfaWithSink.disabled, "Add a state");
 			setMachine(widget, { states: [state(0, 0, 0, { initial: true })] });
 			await widget.updateComplete;
-			assert.include(widget.actions.completeDfaWithSink.disabledReason?._, "Define an alphabet");
+			assert.include(widget.options.editing.controls.completeDfaWithSink.disabled, "Define an alphabet");
 			let refreshes = 0;
 			widget.addEventListener("optionschange", () => { refreshes++; });
 			setMachine(widget, { requiredAlphabet: ["a"] });
 			await widget.updateComplete;
 			assert.isAbove(refreshes, 0);
-			assert.isFalse(widget.actions.completeDfaWithSink.disabled);
+			assert.isFalse(widget.options.editing.controls.completeDfaWithSink.disabled);
 			await widget.completeDfaWithSink();
 			assert.equal(machineData(widget).states[1].label, "sink");
 			assert.deepEqual(machineData(widget).transitions, [edge(0, 1, 1, "a"), edge(1, 0, 1, "a")]);
-			assert.isTrue(widget.actions.completeDfaWithSink.disabled);
-			assert.include(widget.actions.completeDfaWithSink.disabledReason?._, "already has a transition");
+			assert.equal(typeof widget.options.editing.controls.completeDfaWithSink.disabled, "string");
+			assert.include(widget.options.editing.controls.completeDfaWithSink.disabled, "already has a transition");
 		});
 
 		it("declares confirmation only for allowed type switches that discard PDA stack operations", async () => {
 			const widget = await createConfiguredPDA();
 			await widget.updateComplete;
-			const switches = [widget.actions.switchToDfa, widget.actions.switchToNfa, widget.actions.switchToPda];
+			const switches = [widget.options.editing.controls.switchToDfa, widget.options.editing.controls.switchToNfa, widget.options.editing.controls.switchToPda];
 			assert.deepEqual(switches.map(action => action.buttonGroup), Array(3).fill("automaton-type"));
-			assert.notProperty(widget.actions.completeDfaWithSink, "buttonGroup");
-			assert.exists(widget.actions.switchToDfa.confirm);
-			assert.exists(widget.actions.switchToNfa.confirm);
-			assert.isTrue(widget.actions.switchToPda.hidden);
+			assert.notProperty(widget.options.editing.controls.completeDfaWithSink, "buttonGroup");
+			assert.exists(widget.options.editing.controls.switchToDfa.confirm);
+			assert.exists(widget.options.editing.controls.switchToNfa.confirm);
+			assert.isTrue(widget.options.editing.controls.switchToPda.hidden);
 			widget.allowedTypes = ["pda", "nfa"];
 			await widget.updateComplete;
-			assert.isTrue(widget.actions.switchToDfa.hidden);
+			assert.isTrue(widget.options.editing.controls.switchToDfa.hidden);
 			await widget.switchToDfa();
 			assert.equal(widget.type, "pda");
 			setMachine(widget, { transitions: [edge(0, 0, 1, { read: "a", stack: { op: "none", ifTop: "X" } })] });
 			await widget.updateComplete;
-			assert.exists(widget.actions.switchToNfa.confirm, "A stack condition affects even a no-op transition");
+			assert.exists(widget.options.editing.controls.switchToNfa.confirm, "A stack condition affects even a no-op transition");
 			setMachine(widget, { transitions: [edge(0, 0, 1, { read: "a", stack: { op: "none" } })] });
 			await widget.updateComplete;
-			assert.isUndefined(widget.actions.switchToNfa.confirm);
+			assert.isUndefined(widget.options.editing.controls.switchToNfa.confirm);
 			await widget.switchToNfa();
 			assert.equal(machineData(widget).type, "nfa");
 			assert.deepEqual(machineData(widget).transitions, [edge(0, 0, 1, "a")]);
@@ -639,20 +640,20 @@ describe("Simulation Tests", () => {
 			await topMenu.updateComplete;
 			const typeButton = topMenu.shadowRoot!.querySelector<SlButton>('[title="Automaton Type"]')!;
 			assert.isTrue(typeButton.disabled, "Read-only learners cannot open the type menu");
-			assert.isTrue(widget.actions.switchToNfa.disabled);
+			assert.equal(typeof widget.options.editing.controls.switchToNfa.disabled, "string");
 			await widget.switchToNfa();
 			assert.equal(machineText(widget), before);
 
 			const toolMenu = widget.shadowRoot!.querySelector("#toolMenu") as HTMLElement & { updateComplete: Promise<unknown> };
 			await toolMenu.updateComplete;
 			assert.isNull(toolMenu.shadowRoot!.querySelector(".toolmenu__sink"), "The sink would add a state");
-			assert.isTrue(widget.actions.completeDfaWithSink.disabled);
+			assert.equal(typeof widget.options.editing.controls.completeDfaWithSink.disabled, "string");
 			await widget.completeDfaWithSink();
 			assert.equal(machineText(widget), before);
 
 			widget.setAttribute("permissions", "451");
 			await widget.updateComplete;
-			assert.isFalse(widget.actions.completeDfaWithSink.disabled);
+			assert.isFalse(widget.options.editing.controls.completeDfaWithSink.disabled);
 			await widget.switchToNfa();
 			assert.equal(machineData(widget).type, "nfa");
 		});
@@ -1015,6 +1016,7 @@ describe("Simulation Tests", () => {
 				await localize.setLocale(locale);
 				assert.equal(localize.getLocale(), locale);
 				assert.notEqual(localize.msg("Choose a move:"), "Choose a move:", locale);
+				assert.notEqual(localize.msg("Changing transitions is not permitted."), "Changing transitions is not permitted.", locale);
 			}
 			await localize.setLocale("om");
 			assert.equal(localize.getLocale(), sourceLocale, "Unsupported locales fall back to the source language");
@@ -1047,8 +1049,8 @@ describe("Simulation Tests", () => {
 				assert.equal(editLabel(second), "Edit");
 				assert.equal(stackLabel(first), "Stapel");
 				assert.equal(stackLabel(second), "Stack");
-				assert.deepEqual(first.options!.sinkStateEnabled.label, "Fangzustand aktivieren");
-				assert.deepEqual(second.options!.sinkStateEnabled.label, "Enable sink state");
+				assert.deepEqual(first.options.editing.controls.sinkStateEnabled.label, "Fangzustand aktivieren");
+				assert.deepEqual(second.options.editing.controls.sinkStateEnabled.label, "Enable sink state");
 
 				parent.lang = "HR-hr";
 				await waitForLocale(first, "hr");
@@ -1082,10 +1084,17 @@ describe("Simulation Tests", () => {
 					assert.isAtMost(rect.right, bounds.right);
 				};
 
-				menu.querySelector<HTMLElement>(".topmenu--hamburger > sl-button")!.click();
+				const buttonLabel = (button: Element) => button.shadowRoot!
+					.querySelector<HTMLSlotElement>("button slot:not([name])")!.assignedNodes()
+					.map(node => node.textContent).join("").trim();
+				const toggle = menu.querySelector<HTMLElement>(".topmenu--hamburger > sl-button")!;
+				assert.equal(buttonLabel(toggle), "Menü");
+				toggle.click();
 				await layout();
 				const panel = menu.querySelector(".topmenu__collapsed_panel")!;
 				assertInside(panel);
+				const labels = [...panel.querySelectorAll(".topmenu__button")].map(buttonLabel);
+				for (const label of ["Vollbildschirm", "Hilfe", "Testfälle", "Definition"]) assert.include(labels, label);
 				panel.querySelector<HTMLElement>("sl-button.topmenu__help")!.click();
 				await layout();
 				const help = root.querySelector(".compact-help")!;

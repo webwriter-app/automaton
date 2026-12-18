@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automat 
+          <span>Automat
           <sl-badge variant="success">prijíma
-          </sl-badge> slovo 
+          </sl-badge> slovo
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automat 
+          <span>Automat
           <sl-badge variant="danger">odmieta
-          </sl-badge> slovo 
+          </sl-badge> slovo
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Chýbajúci prechod pre 
+'h2e7f32ac617924d0': html`Chýbajúci prechod pre
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Viacnásobné prechody pre 
+'h5130af20b6d54f05': html`Viacnásobné prechody pre
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Prosím, opravte nasledujúce 
+'h56d667fd1fb9d47d': html`Prosím, opravte nasledujúce
           <sl-badge variant="danger">chyby
           </sl-badge> aby ste mohli spustiť simuláciu:
         `,
-'h6c2fe3d409d7ba36': html`Nenašla sa žiadna platná cesta. Automat 
+'h6c2fe3d409d7ba36': html`Nenašla sa žiadna platná cesta. Automat
           <sl-badge variant="danger">odmietne
-          </sl-badge> slovo 
+          </sl-badge> slovo
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Dvojklikom alebo dlhým stlačením pridáte uzol`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Prepnutie režimu (Ctrl+M)`,
 's93ef8405b9b83023': `Stavový diagram`,
 's94ede397ea7482ef': `Koncové stavy`,
+'s95188a7aedfcf343': `Zmeny prechodov nie sú povolené.`,
 's956c5a9fb7ee0b23': `Manuálne`,
 's970d041a28d1067d': `Push`,
+'s9743ae66a33c61aa': `Výpočet sa zastavil po príliš mnohých konfiguráciách bez výsledku. Skontroluj, či niektorý ε-cyklus neustále nevkladá symboly na zásobník.`,
 's9952d0dbf104795a': `Počiatočný stav`,
 's9f4a96e81b296478': `Pridanie prechodu pretiahnutím myšou`,
 'sa0a141a796a5b36a': `Ohyb`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definícia`,
 'sebb13b4e50b16dcc': `Pripojiť zhora`,
 'sed72ab193dd16a0a': `Simulácia sa zastavila.`,
+'see1583c51558a666': `Pridávanie stavov a prechodov nie je povolené.`,
 'sf01fbe6cf8d14047': `Pred doplnením DFA určte abecedu.`,
 'sf62fea3229bf87c8': `Zobraziť formálnu definíciu`,
 'sf74f8907aaf4051a': `Tabuľka prechodov`,

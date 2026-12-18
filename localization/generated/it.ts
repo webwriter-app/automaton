@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>L'automa 
+          <span>L'automa
           <sl-badge variant="success">accetta
-          </sl-badge> la parola 
+          </sl-badge> la parola
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>L'automa 
+          <span>L'automa
           <sl-badge variant="danger">rifiuta
-          </sl-badge> la parola 
+          </sl-badge> la parola
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Transizione mancante per 
+'h2e7f32ac617924d0': html`Transizione mancante per
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Transizioni multiple per 
+'h5130af20b6d54f05': html`Transizioni multiple per
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Correggere i seguenti errori 
+'h56d667fd1fb9d47d': html`Correggere i seguenti errori
           <sl-badge variant="danger">errori
           </sl-badge> per eseguire la simulazione:
         `,
-'h6c2fe3d409d7ba36': html`Non è stato trovato un percorso valido. L'automa 
+'h6c2fe3d409d7ba36': html`Non è stato trovato un percorso valido. L'automa
           <sl-badge variant="danger">rifiuta
-          </sl-badge> la parola 
+          </sl-badge> la parola
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Fai doppio clic o tieni premuto per aggiungere un nodo`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Cambia modalità (Ctrl+M)`,
 's93ef8405b9b83023': `Diagramma degli stati`,
 's94ede397ea7482ef': `Stati finali`,
+'s95188a7aedfcf343': `Non è consentito modificare le transizioni.`,
 's956c5a9fb7ee0b23': `Manuale`,
 's970d041a28d1067d': `Spingere`,
+'s9743ae66a33c61aa': `Esecuzione interrotta dopo troppe configurazioni senza risultato. Controlla se un ciclo ε continua ad aggiungere simboli alla pila.`,
 's9952d0dbf104795a': `Stato iniziale`,
 's9f4a96e81b296478': `Aggiunta di una transizione mediante trascinamento`,
 'sa0a141a796a5b36a': `Curva`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definizione`,
 'sebb13b4e50b16dcc': `Collega dall’alto`,
 'sed72ab193dd16a0a': `La simulazione ha fatto una pausa.`,
+'see1583c51558a666': `Non è consentito aggiungere stati e transizioni.`,
 'sf01fbe6cf8d14047': `Definisci un alfabeto prima di completare il DFA.`,
 'sf62fea3229bf87c8': `Mostra definizione formale`,
 'sf74f8907aaf4051a': `Tabella delle transizioni`,

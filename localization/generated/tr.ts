@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Otomat 
+          <span>Otomat
           <sl-badge variant="success">kabul eder
-          </sl-badge> kelime 
+          </sl-badge> kelime
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Otomat 
+          <span>Otomat
           <sl-badge variant="danger">reddediyor
-          </sl-badge> kelime 
+          </sl-badge> kelime
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`için eksik geçiş 
+'h2e7f32ac617924d0': html`için eksik geçiş
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`için çoklu geçişler 
+'h5130af20b6d54f05': html`için çoklu geçişler
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Lütfen aşağıdakileri düzeltin 
+'h56d667fd1fb9d47d': html`Lütfen aşağıdakileri düzeltin
           <sl-badge variant="danger">hatalar
           </sl-badge> simülasyonu çalıştırmak için:
         `,
-'h6c2fe3d409d7ba36': html`Geçerli bir yol bulunamadı. Otomat 
+'h6c2fe3d409d7ba36': html`Geçerli bir yol bulunamadı. Otomat
           <sl-badge variant="danger">reddediyor
-          </sl-badge> kelime 
+          </sl-badge> kelime
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Düğüm eklemek için çift tıklayın / uzun dokunun`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Mod değiştirme (Ctrl+M)`,
 's93ef8405b9b83023': `Otomat durumlarının şeması`,
 's94ede397ea7482ef': `Otomatın son durumları`,
+'s95188a7aedfcf343': `Geçişleri değiştirmeye izin verilmiyor.`,
 's956c5a9fb7ee0b23': `El Kitabı`,
 's970d041a28d1067d': `İtme`,
+'s9743ae66a33c61aa': `Sonuç alınamadan çok fazla yapılandırma denendiği için işlem durdu. Yığına sürekli öğe ekleyen bir ε-döngüsü olup olmadığını kontrol edin.`,
 's9952d0dbf104795a': `Otomatın başlangıç durumu`,
 's9f4a96e81b296478': `Sürükle ve bırak ile Geçiş Ekleme`,
 'sa0a141a796a5b36a': `Bükülme`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Tanım`,
 'sebb13b4e50b16dcc': `Üstten bağlanın`,
 'sed72ab193dd16a0a': `Simülasyon durakladı.`,
+'see1583c51558a666': `Durum ve geçiş eklemeye izin verilmiyor.`,
 'sf01fbe6cf8d14047': `DFA'yı tamamlamadan önce bir alfabe tanımlayın.`,
 'sf62fea3229bf87c8': `Resmi Tanımı Göster`,
 'sf74f8907aaf4051a': `Geçiş tablosu`,

@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>આ વિજેટમાં આ પ્રકારનું ઑટોમાટન મંજૂર નથી.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>ઘણી બધી ગોઠવણીઓ તપાસવા છતાં પરિણામ ન મળતાં પ્રક્રિયા અટકી ગઈ. સ્ટૅકમાં સતત ઘટકો ઉમેરતું ε-ચક્ર છે કે નહીં તે તપાસો.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>સ્થિતિઓ અને સંક્રમણો ઉમેરવાની મંજૂરી નથી.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>સંક્રમણો બદલવાની મંજૂરી નથી.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

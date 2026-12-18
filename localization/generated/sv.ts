@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Automaten 
+          <span>Automaten
           <sl-badge variant="success">accepterar
-          </sl-badge> ordet 
+          </sl-badge> ordet
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Automaten 
+          <span>Automaten
           <sl-badge variant="danger">avvisar
-          </sl-badge> ordet 
+          </sl-badge> ordet
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Saknar övergång för 
+'h2e7f32ac617924d0': html`Saknar övergång för
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Flera övergångar för 
+'h5130af20b6d54f05': html`Flera övergångar för
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Vänligen åtgärda följande 
+'h56d667fd1fb9d47d': html`Vänligen åtgärda följande
           <sl-badge variant="danger">fel
           </sl-badge> för att köra simuleringen:
         `,
-'h6c2fe3d409d7ba36': html`Ingen giltig sökväg hittades. Automaten 
+'h6c2fe3d409d7ba36': html`Ingen giltig sökväg hittades. Automaten
           <sl-badge variant="danger">avvisar
-          </sl-badge> ordet 
+          </sl-badge> ordet
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Dubbelklicka eller tryck länge för att lägga till en nod`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Byt läge (Ctrl+M)`,
 's93ef8405b9b83023': `Tillståndsdiagram`,
 's94ede397ea7482ef': `Sluttillstånd`,
+'s95188a7aedfcf343': `Det är inte tillåtet att ändra övergångar.`,
 's956c5a9fb7ee0b23': `Manuell`,
 's970d041a28d1067d': `Tryck på`,
+'s9743ae66a33c61aa': `Körningen stoppades efter för många konfigurationer utan resultat. Kontrollera om en ε-cykel hela tiden lägger symboler på stacken.`,
 's9952d0dbf104795a': `Starttillstånd`,
 's9f4a96e81b296478': `Lägg till Transition genom att dra och släppa`,
 'sa0a141a796a5b36a': `Böj`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definition`,
 'sebb13b4e50b16dcc': `Koppla från ovansidan`,
 'sed72ab193dd16a0a': `Simulering pausade.`,
+'see1583c51558a666': `Det är inte tillåtet att lägga till tillstånd eller övergångar.`,
 'sf01fbe6cf8d14047': `Definiera ett alfabet innan du kompletterar DFA:n.`,
 'sf62fea3229bf87c8': `Visa formell definition`,
 'sf74f8907aaf4051a': `Övergångstabell`,

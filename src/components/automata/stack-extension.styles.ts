@@ -15,7 +15,7 @@ export const stackStyles = css`
         max-height: 100%;
         border: 1px solid lightgray;
         border-radius: 5px;
-        background-color: white;
+        background-color: var(--sl-color-neutral-0, Canvas);
         pointer-events: auto;
         z-index: 1400;
     }
@@ -206,15 +206,15 @@ export const stackStyles = css`
     .pda__stack-item--empty {
         justify-content: center;
         font-size: var(--sl-font-size-small);
-        color: var(--sl-color-neutral-500);
+        color: var(--sl-color-neutral-700);
         text-align: center;
     }
 
     .pda__stack-title,
     .pda__stack-toggle {
-        background-color: var(--sl-color-primary-600);
+        background-color: var(--sl-color-primary-700);
         text-align: center;
-        color: white;
+        color: var(--sl-color-neutral-0, Canvas);
         overflow-wrap: anywhere;
         border-top-left-radius: 5px;
         border-top-right-radius: 5px;

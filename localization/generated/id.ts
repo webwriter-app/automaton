@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Otomat 
+          <span>Otomat
           <sl-badge variant="success">menerima
-          </sl-badge> kata 
+          </sl-badge> kata
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Robot 
+          <span>Robot
           <sl-badge variant="danger">menolak
-          </sl-badge> kata 
+          </sl-badge> kata
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Transisi yang hilang untuk 
+'h2e7f32ac617924d0': html`Transisi yang hilang untuk
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Beberapa transisi untuk 
+'h5130af20b6d54f05': html`Beberapa transisi untuk
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Harap perbaiki yang berikut ini 
+'h56d667fd1fb9d47d': html`Harap perbaiki yang berikut ini
           <sl-badge variant="danger">kesalahan
           </sl-badge> untuk menjalankan simulasi:
         `,
-'h6c2fe3d409d7ba36': html`Tidak ditemukan jalur yang valid. Otomat 
+'h6c2fe3d409d7ba36': html`Tidak ditemukan jalur yang valid. Otomat
           <sl-badge variant="danger">menolak
-          </sl-badge> kata 
+          </sl-badge> kata
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Klik dua kali/ketuk panjang untuk menambahkan node`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Beralih mode (Ctrl+M)`,
 's93ef8405b9b83023': `Diagram status otomat`,
 's94ede397ea7482ef': `Keadaan akhir robot`,
+'s95188a7aedfcf343': `Tidak diizinkan mengubah transisi.`,
 's956c5a9fb7ee0b23': `Manual`,
 's970d041a28d1067d': `Dorong`,
+'s9743ae66a33c61aa': `Proses berhenti karena terlalu banyak konfigurasi telah diperiksa tanpa hasil. Periksa apakah ada siklus ε yang terus menambahkan elemen ke tumpukan.`,
 's9952d0dbf104795a': `Keadaan awal robot`,
 's9f4a96e81b296478': `Tambahkan Transisi dengan seret dan lepas`,
 'sa0a141a796a5b36a': `Membungkuk`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definisi`,
 'sebb13b4e50b16dcc': `Hubungkan dari atas`,
 'sed72ab193dd16a0a': `Simulasi dijeda.`,
+'see1583c51558a666': `Tidak diizinkan menambahkan status dan transisi.`,
 'sf01fbe6cf8d14047': `Tentukan alfabet sebelum menyelesaikan DFA.`,
 'sf62fea3229bf87c8': `Tampilkan Definisi Formal`,
 'sf74f8907aaf4051a': `tabel transisi`,

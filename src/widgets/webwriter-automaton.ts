@@ -1,3 +1,4 @@
+import { checkFileSize } from "@webwriter/widget/messages/shared";
 import {
 	html,
 	LitElement,
@@ -15,7 +16,7 @@ import { PixiScene } from "@webwriter/widget/scene/pixi";
 import { styles } from "../components/automaton.styles";
 import { shoelaceElements } from "../components/shoelace-elements";
 
-import "@shoelace-style/shoelace/dist/themes/light.css";
+import "@webwriter/lit/shoelace.css";
 
 import { DFA } from "../components/automata/dfa";
 import { Automaton, Node, Transition } from "../components/automata";
@@ -27,7 +28,7 @@ import { TopMenu } from "../components/top-menu";
 import { ToolMenu } from "../components/tool-menu";
 import { SimulatorMenu } from "../components/simulator-menu";
 
-import { Settings, drawerActions, optionGroups, options } from "../components/settings";
+import { Settings, options } from "../components/settings";
 import { AddSinkstateToDFA } from "../components/transformations/sink-state";
 
 import {
@@ -100,16 +101,13 @@ export class AutomatonComponent extends AutomatonOptions {
 
 	static override readonly dataType = "application/json";
 
-	static options = options;
-	static optionGroups = optionGroups;
-
-	static signals = {
-		/** True while the simulation panel shows that the automaton accepts the entered word (after Check, an animation or a step-by-step run); false otherwise, also after a reset. The test menu does not change it. Not stored in the document. */
-		accepted: { shape: "boolean", label: "Word accepted" },
-	};
-
-	static convertFrom = { ".jff": importJff };
-	static convertTo = { ".jff": exportJff, "image/svg+xml": exportSvg, table: exportTable };
+	static conversions = { table: { to: exportTable } };
+	async importJff([file]: File[]) {
+		await checkFileSize(this, file);
+		return importJff.call(this, file)
+	}
+	exportJff() { return exportJff.call(this) }
+	exportSvg() { return exportSvg.call(this) }
 
 	protected localize = localizer(this, {
 		sourceLocale,
@@ -125,7 +123,14 @@ export class AutomatonComponent extends AutomatonOptions {
 	public readonly settings = new Settings(this);
 
 	/** Editor actions of the widget drawer: complete a DFA with a sink state, and switch between DFA, NFA and PDA. */
-	public override readonly actions = drawerActions(this);
+	override get options() {
+		return {
+			importJff: { type: "file" as const, accept: ".jff", label: { _: "Import JFLAP", de: "JFLAP importieren" } },
+			exportJff: { type: "button" as const, label: { _: "Export JFLAP", de: "JFLAP exportieren" } },
+			exportSvg: { type: "button" as const, label: { _: "Export SVG", de: "SVG exportieren" } },
+			...options(this),
+		};
+	}
 
 	/** Opening view: `edit` (build the diagram; default) or `simulate` (run words). Learners switch with the mode toggle; a mode missing from `allowedmodes` becomes its first entry. Simulate shows no input while the machine has errors. */
 	@property({ type: String, attribute: true, reflect: true, useDefault: true })
@@ -153,7 +158,6 @@ export class AutomatonComponent extends AutomatonOptions {
 
 	/** Three digits for states, transitions and the PDA starting stack, each the sum of 4 (add), 2 (delete) and 1 (change: rename, move, initial/final, symbols): `777` all (default), `000` read-only. Applies to edit mode. Switching the type needs change on transitions, and the sink completion add on states and transitions. Write all three digits; a missing digit counts as 0. */
 	@property({ type: String, attribute: true, reflect: true, useDefault: true })
-	// @ts-expect-error The authored attribute `permissions` predates the editor's `permissions` declaration, which has another type.
 	public accessor permissions: string = "777";
 
 	/** `"true"` (default) lists the automaton's errors and marks faulty states; `"false"` hides them (any other value, an empty one too, counts as `"false"`). Errors block simulation either way. */
@@ -204,8 +208,10 @@ export class AutomatonComponent extends AutomatonOptions {
 
 	readonly #accepted = signal(false);
 
-	/** @internal The readable signals that `static signals` declares. */
-	readonly signals = { accepted: computed(() => this.#accepted.get()) };
+	readonly signals = {
+		/** True while the simulation panel shows that the automaton accepts the entered word (after Check, an animation or a step-by-step run); false otherwise, also after a reset. The test menu does not change it. Not stored in the document. */
+		accepted: { signal: computed(() => this.#accepted.get()), shape: "boolean", label: "Word accepted" },
+	};
 
 	@query("#toolMenu") private accessor toolMenu!: ToolMenu;
 	@query("#simulatorMenu") private accessor simulatorMenu!: SimulatorMenu;
@@ -446,10 +452,6 @@ export class AutomatonComponent extends AutomatonOptions {
 
 	private get machineBlock() {
 		return this.querySelector<HTMLScriptElement>(machineBlockSelector);
-	}
-
-	protected override dataChanged() {
-		this.syncMachine();
 	}
 
 	private syncMachine() {

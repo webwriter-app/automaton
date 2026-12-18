@@ -568,6 +568,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Αυτός ο τύπος αυτομάτου δεν επιτρέπεται σε αυτό το γραφικό στοιχείο.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Η εκτέλεση διακόπηκε μετά από πάρα πολλές διαμορφώσεις χωρίς αποτέλεσμα. Έλεγξε αν υπάρχει κύκλος ε που προσθέτει συνεχώς σύμβολα στη στοίβα.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Δεν επιτρέπεται η προσθήκη καταστάσεων και μεταβάσεων.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Δεν επιτρέπεται η αλλαγή μεταβάσεων.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

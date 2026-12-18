@@ -3,7 +3,7 @@ import { property } from 'lit/decorators.js';
 import type { Point } from '../model/diagram';
 import { biPlus, sinkStateIcon } from './icons';
 
-import '@shoelace-style/shoelace/dist/themes/light.css';
+import '@webwriter/lit/shoelace.css';
 import SlButton from '@shoelace-style/shoelace/dist/components/button/button.component.js';
 import SlIcon from '@shoelace-style/shoelace/dist/components/icon/icon.component.js';
 import type { Graph } from './graph';

@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>या विजेटमध्ये या प्रकारच्या ऑटोमॅटनला परवानगी नाही.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>खूप जास्त संरचना तपासूनही निकाल न मिळाल्यामुळे प्रक्रिया थांबली. स्टॅकमध्ये सतत घटक जोडणारे ε-चक्र आहे का ते तपासा.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>स्थिती आणि स्थित्यंतरे जोडण्याची परवानगी नाही.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>स्थित्यंतरे बदलण्याची परवानगी नाही.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

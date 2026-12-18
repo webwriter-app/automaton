@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Automaton (`@webwriter/automaton@4.3.0`)
-[License: MIT](LICENSE) · Version 4.3.0 · `npm install @webwriter/automaton`
+# Automaton (`@webwriter/automaton@4.4.0`)
+[License: MIT](LICENSE) · Version 4.4.0 · `npm install @webwriter/automaton`
 
 Design, visualize, and test finite automata and pushdown automata.
 <!-- webwriter:metadata:end -->
@@ -317,7 +317,7 @@ JFLAP files (`.jff`, finite and pushdown automata) import and export without ben
 - `accepted` (boolean): True while the simulation panel shows that the automaton accepts the entered word (after Check, an animation or a step-by-step run); false otherwise, also after a reset. The test menu does not change it. Not stored in the document.
 
 **Properties:**
-- `actions`: Editor actions of the widget drawer: complete a DFA with a sink state, and switch between DFA, NFA and PDA.
+- `options`: Editor actions of the widget drawer: complete a DFA with a sink state, and switch between DFA, NFA and PDA.
 - `nodes`: The authored states from the JSON data block.
 - `transitions`: The authored transitions from the JSON data block.
 - `startingStack`: The authored PDA starting stack, ordered from bottom to top.
@@ -338,7 +338,9 @@ JFLAP files (`.jff`, finite and pushdown automata) import and export without ben
 - `--ww-theme-accent-2`: States and transitions active in a simulation; hovered states.
 - `--ww-widget-max`: Maximum width of the widget (default `2100px`).
 
-**Editing config:** `label: Automaton` · `warningIgnorePattern: development` · `importFormats: .jff` · `exportFormats: .jff, image/svg+xml`
+**Methods:** `importJff([file])`, `exportJff()`, `exportSvg()`
+
+**Editing config:** `label: Automaton` · `warningIgnorePattern: development`
 
 ## Examples
 Markup from the package's snippets: the most complete example of each widget variant, and one from each snippet. `…` marks a data URL shortened to its media type. Copy the structure and attribute encoding, then replace the content.
@@ -526,4 +528,4 @@ Examples and templates that WebWriter inserts as they are: DFA (simple) (`@webwr
 <!-- webwriter:reference:end -->
 
 ---
-*Generated with @webwriter/build@1.16.0*
+*Generated with @webwriter/build@2.0.0*

@@ -30,20 +30,23 @@ async function mountWidget(block = data, editor = false) {
 }
 const file = (text: string, name: string) => new File([text], name, { type: "application/xml" });
 const apply = async (widget: Widget, text: string) => {
-	const run = await (widget.constructor as any).convertFrom[".jff"].call(widget, file(text, "x.jff"));
+	const run = await widget.importJff([file(text, "x.jff")]);
 	run();
 	await widget.updateComplete; await frames(4);
 };
-const exported = (widget: Widget, key: string) => (widget.constructor as any).convertTo[key].call(widget);
+const exported = (widget: Widget, key: string) => key === "table"
+	? (widget.constructor as any).conversions.table.to.call(widget)
+	: key === ".jff" ? widget.exportJff() : widget.exportSvg();
 
 describe("Conversions", function () {
 	afterEach(cleanup);
 
-	it("declares the JFLAP file and the other targets in both places", async function () {
+	it("declares file actions and a table conversion", async function () {
 		const widget = await mountWidget();
 		const klass = widget.constructor as any;
-		assert.deepEqual(Object.keys(klass.convertFrom), [".jff"]);
-		assert.deepEqual(Object.keys(klass.convertTo).sort(), [".jff", "image/svg+xml", "table"]);
+		assert.containsAllKeys(widget.options, ["importJff", "exportJff", "exportSvg"]);
+		assert.hasAllKeys(klass.conversions, ["table"]);
+		assert.isFunction(klass.conversions.table.to);
 	});
 
 	for (const mode of modes) {
@@ -90,7 +93,7 @@ describe("Conversions", function () {
 				const before = widget.querySelector("script")!.textContent;
 				for (const text of [notXml, turingJff, unsupportedPdaJff, noFromJff, noToJff, danglingJff, "<structure><type>fa</type><automaton/></structure>"]) {
 					let message = "";
-					try { await (widget.constructor as any).convertFrom[".jff"].call(widget, file(text, "x.jff")); } catch (error) { message = (error as Error).message; }
+					try { await widget.importJff([file(text, "x.jff")]); } catch (error) { message = (error as Error).message; }
 					assert.isAbove(message.length, 0, text);
 				}
 				assert.equal(widget.querySelector("script")!.textContent, before);
@@ -101,14 +104,14 @@ describe("Conversions", function () {
 				widget.allowedTypes = ["dfa"];
 				const before = widget.querySelector("script")!.textContent;
 				let message = "";
-				try { await (widget.constructor as any).convertFrom[".jff"].call(widget, file(pdaJff, "x.jff")); } catch (error) { message = (error as Error).message; }
+				try { await widget.importJff([file(pdaJff, "x.jff")]); } catch (error) { message = (error as Error).message; }
 				assert.isAbove(message.length, 0);
 				assert.equal(widget.querySelector("script")!.textContent, before);
-				(widget as any).signals.accepted;
+				assert.equal((widget as any).signals.accepted.shape, "boolean");
 				widget.shadowRoot!.querySelector("#simulatorMenu")!.dispatchEvent(new CustomEvent("simulation-result", { detail: true }));
-				assert.isTrue((widget as any).signals.accepted.get());
+				assert.isTrue((widget as any).signals.accepted.signal.get());
 				await apply(widget, dfaJff);
-				assert.isFalse((widget as any).signals.accepted.get());
+				assert.isFalse((widget as any).signals.accepted.signal.get());
 			});
 
 			it("exports a JFLAP file that imports to the same automaton", async function () {
@@ -176,7 +179,7 @@ describe("Options", function () {
 
 	it("an option of the drawer is stored as an attribute and the widget follows it", async function () {
 		const widget = await mountWidget(data, true) as any;
-		assert.isTrue("allowedTypeOptions" in (widget.constructor as any).options);
+		assert.isTrue("allowedTypeOptions" in widget.options.editing.controls);
 		widget.allowedTypeOptions = ["dfa"];
 		await widget.updateComplete;
 		assert.equal(widget.getAttribute("allowedtypes"), "dfa");
@@ -189,8 +192,8 @@ describe("Signals", function () {
 
 	it("publishes accepted as a stable boolean signal", async function () {
 		const widget = await mountWidget();
-		const signal = (widget as any).signals.accepted;
-		assert.strictEqual((widget as any).signals.accepted, signal);
+		const signal = (widget as any).signals.accepted.signal;
+		assert.strictEqual((widget as any).signals.accepted.signal, signal);
 		assert.isFalse(signal.get());
 		const menu = widget.shadowRoot!.querySelector("#simulatorMenu")!;
 		menu.dispatchEvent(new CustomEvent("simulation-result", { detail: true }));
@@ -208,9 +211,9 @@ describe("Signals", function () {
 		const menu = widget.shadowRoot!.querySelector("#simulatorMenu") as any;
 		widget.automaton.simulator.word = "a";
 		menu.run();
-		await until(() => (widget as any).signals.accepted.get(), "the word is accepted");
+		await until(() => (widget as any).signals.accepted.signal.get(), "the word is accepted");
 		menu.reset();
-		await until(() => !(widget as any).signals.accepted.get(), "the result is cleared");
+		await until(() => !(widget as any).signals.accepted.signal.get(), "the result is cleared");
 	});
 });
 

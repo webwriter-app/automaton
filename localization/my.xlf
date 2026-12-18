@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>ဤဝစ်ဂျက်တွင် ဤ automaton အမျိုးအစားကို ခွင့်မပြုပါ။</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>ဖွဲ့စည်းပုံများစွာကို စစ်ဆေးပြီးသော်လည်း ရလဒ်မထွက်သဖြင့် လုပ်ဆောင်မှု ရပ်သွားသည်။ စတက်ထဲသို့ အစိတ်အပိုင်းများ ဆက်တိုက်ထည့်နေသော ε စက်ဝန်း ရှိမရှိ စစ်ဆေးပါ။</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>အခြေအနေများနှင့် အကူးအပြောင်းများ ထည့်ခွင့်မရှိပါ။</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>အကူးအပြောင်းများကို ပြင်ဆင်ခွင့်မရှိပါ။</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

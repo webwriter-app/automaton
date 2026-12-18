@@ -8,8 +8,8 @@ declare module "@webwriter/build/test" {
 declare module "chai" {
   type Assertion = (...args: any[]) => void
   export const assert: Record<
-    | "closeTo" | "containsAllKeys" | "deepEqual" | "deepInclude" | "equal" | "exists" | "include"
-    | "isAbove" | "isAtLeast" | "isAtMost" | "isBelow" | "isEmpty" | "isFalse" | "isNotNull" | "isNotOk"
+    | "closeTo" | "containsAllKeys" | "deepEqual" | "deepInclude" | "equal" | "exists" | "hasAllKeys" | "include"
+    | "isAbove" | "isAtLeast" | "isAtMost" | "isBelow" | "isEmpty" | "isFalse" | "isFunction" | "isNotNull" | "isNotOk"
     | "isNull" | "isTrue" | "isUndefined" | "lengthOf" | "notEqual" | "notInclude" | "notProperty" | "strictEqual",
     Assertion
   >

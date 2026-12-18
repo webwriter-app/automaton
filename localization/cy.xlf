@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Ni chaniateir y math hwn o awtomaton yn y teclyn hwn.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Daeth y rhediad i ben ar ôl gormod o ffurfweddiadau heb ganlyniad. Gwiriwch a oes cylch ε yn ychwanegu symbolau at y pentwr o hyd.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Ni chaniateir ychwanegu cyflyrau na thrawsnewidiadau.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Ni chaniateir newid trawsnewidiadau.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

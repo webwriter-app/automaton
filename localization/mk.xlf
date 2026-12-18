@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Овој тип автомат не е дозволен во виџетов.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Извршувањето запре по премногу конфигурации без резултат. Провери дали некој ε-циклус постојано додава симболи на стекот.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Не е дозволено додавање состојби и премини.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Не е дозволено менување на премините.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

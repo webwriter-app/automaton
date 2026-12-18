@@ -440,6 +440,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Ce type d’automate n’est pas autorisé dans ce widget.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>L’exécution s’est arrêtée après un trop grand nombre de configurations sans résultat. Vérifiez si un cycle ε ajoute sans cesse des symboles à la pile.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>L’ajout d’états et de transitions est interdit.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>La modification des transitions est interdite.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

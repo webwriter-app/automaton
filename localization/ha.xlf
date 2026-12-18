@@ -417,6 +417,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Ba a yarda da irin wannan automaton a wannan widget ba.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>An daina gudu bayan an gwada tsare-tsare da yawa ba tare da samun sakamako ba. Duba ko akwai zagayen ε da ke ci gaba da ƙara abubuwa a kan tarin.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Ba a yarda a ƙara halaye da sauye-sauye ba.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Ba a yarda a canja sauye-sauye ba.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

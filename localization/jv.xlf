@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Jinis automaton iki ora diidinaké ana ing widget iki.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Proses mandheg amarga wis kakehan konfigurasi sing dipriksa tanpa asil. Priksa apa ana siklus ε sing terus nambah unsur menyang tumpukan.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Ora kena nambah kahanan lan transisi.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Ora kena ngowahi transisi.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

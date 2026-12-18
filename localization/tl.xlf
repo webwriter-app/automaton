@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Hindi pinapayagan ang ganitong uri ng automaton sa widget na ito.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Huminto ang pagpapatakbo dahil napakaraming nasuring configuration na walang resulta. Tingnan kung may siklong ε na tuloy-tuloy na nagdaragdag ng mga elemento sa stack.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Hindi pinapayagang magdagdag ng mga estado at transisyon.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Hindi pinapayagang baguhin ang mga transisyon.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

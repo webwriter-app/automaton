@@ -546,6 +546,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Ин навъи автомат дар ин виҷет иҷозат дода намешавад.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Пас аз санҷидани шумораи аз ҳад зиёди конфигуратсияҳо бе натиҷа иҷро қатъ шуд. Санҷед, ки оё даври ε вуҷуд дорад, ки пайваста ба стек унсур илова мекунад.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Илова кардани ҳолатҳо ва гузаришҳо иҷозат нест.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Тағйир додани гузаришҳо иҷозат нест.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

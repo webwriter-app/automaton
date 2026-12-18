@@ -417,6 +417,18 @@
   <source>This automaton type is not allowed in this widget.</source>
   <target>Бұл виджетте автоматтың бұл түрін қолдануға болмайды.</target>
 </trans-unit>
+      <trans-unit id="s9743ae66a33c61aa">
+        <source>The run stopped after too many configurations without a result. Check for an ε-cycle that keeps pushing onto the stack.</source>
+        <target>Тым көп конфигурация тексеріліп, нәтиже шықпағандықтан орындау тоқтады. Стекке үздіксіз элемент қосатын ε-цикл бар-жоғын тексеріңіз.</target>
+      </trans-unit>
+      <trans-unit id="see1583c51558a666">
+        <source>Adding states and transitions is not permitted.</source>
+        <target>Күйлер мен өтулерді қосуға рұқсат жоқ.</target>
+      </trans-unit>
+      <trans-unit id="s95188a7aedfcf343">
+        <source>Changing transitions is not permitted.</source>
+        <target>Өтулерді өзгертуге рұқсат жоқ.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

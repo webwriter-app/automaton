@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>De automaat 
+          <span>De automaat
           <sl-badge variant="success">aanvaardt
-          </sl-badge> het woord 
+          </sl-badge> het woord
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>De automaat 
+          <span>De automaat
           <sl-badge variant="danger">verwerpt
-          </sl-badge> het woord 
+          </sl-badge> het woord
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Ontbrekende overgang voor 
+'h2e7f32ac617924d0': html`Ontbrekende overgang voor
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Meerdere overgangen voor 
+'h5130af20b6d54f05': html`Meerdere overgangen voor
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Herstel de volgende 
+'h56d667fd1fb9d47d': html`Herstel de volgende
           <sl-badge variant="danger">fouten
           </sl-badge> om de simulatie uit te voeren:
         `,
-'h6c2fe3d409d7ba36': html`Geen geldig pad gevonden. De automaat 
+'h6c2fe3d409d7ba36': html`Geen geldig pad gevonden. De automaat
           <sl-badge variant="danger">verwerpt
-          </sl-badge> het woord 
+          </sl-badge> het woord
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Dubbelklik of druk lang om een knooppunt toe te voegen`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Modus wijzigen (Ctrl+M)`,
 's93ef8405b9b83023': `Toestandsdiagram`,
 's94ede397ea7482ef': `Eindtoestanden`,
+'s95188a7aedfcf343': `Je mag geen overgangen wijzigen.`,
 's956c5a9fb7ee0b23': `Handmatig`,
 's970d041a28d1067d': `Push`,
+'s9743ae66a33c61aa': `De uitvoering is gestopt na te veel configuraties zonder resultaat. Controleer of een ε-cyclus steeds symbolen op de stapel zet.`,
 's9952d0dbf104795a': `Begintoestand`,
 's9f4a96e81b296478': `Overgang toevoegen door slepen en neerzetten`,
 'sa0a141a796a5b36a': `Buigen`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Definitie`,
 'sebb13b4e50b16dcc': `Van boven verbinden`,
 'sed72ab193dd16a0a': `Simulatie pauzeerde.`,
+'see1583c51558a666': `Je mag geen toestanden of overgangen toevoegen.`,
 'sf01fbe6cf8d14047': `Definieer een alfabet voordat je de DFA aanvult.`,
 'sf62fea3229bf87c8': `Formele definitie tonen`,
 'sf74f8907aaf4051a': `Overgangstabel`,

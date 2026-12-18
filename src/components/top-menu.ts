@@ -10,7 +10,8 @@ import {
     biQuestionLg,
 } from './icons';
 
-import '@shoelace-style/shoelace/dist/themes/light.css';
+import '@webwriter/lit/shoelace.css';
+import SlVisuallyHidden from '@shoelace-style/shoelace/dist/components/visually-hidden/visually-hidden.component.js';
 import SlButton from '@shoelace-style/shoelace/dist/components/button/button.component.js';
 import SlIcon from '@shoelace-style/shoelace/dist/components/icon/icon.component.js';
 import SlBadge from '@shoelace-style/shoelace/dist/components/badge/badge.component.js';
@@ -88,6 +89,7 @@ export class TopMenu extends LitElementWw {
     static scopedElements = {
         'sl-icon': SlIcon,
         'sl-button': SlButton,
+        'sl-visually-hidden': SlVisuallyHidden,
         'sl-badge': SlBadge,
         'sl-tooltip': SlTooltip,
         'sl-popup': SlPopup,
@@ -133,7 +135,6 @@ export class TopMenu extends LitElementWw {
                     <sl-button
                         class="topmenu__button"
                         circle
-                        aria-label=${this.msg("Menu")}
                         aria-expanded=${this._menuOpen || this._helpOverlay}
                         aria-controls="compact-menu"
                         @click=${() => {
@@ -141,7 +142,9 @@ export class TopMenu extends LitElementWw {
                             else this._menuOpen = !this._menuOpen;
                             this._typeMenuOpen = false;
                         }}
-                    >${biList}</sl-button>
+                    >
+                        ${biList}<sl-visually-hidden>${this.msg("Menu")}</sl-visually-hidden>
+                    </sl-button>
                     ${this._menuOpen || this._helpOverlay ? html`
                         <div class="topmenu__collapsed_panel" id="compact-menu">
                             ${this.renderButtonGroups(true)}
@@ -171,6 +174,7 @@ export class TopMenu extends LitElementWw {
                     circle
                 >
                     ${this._fullscreen ? biFullscreenExit : biFullscreen}
+                    <sl-visually-hidden>${this.msg("Fullscreen")}</sl-visually-hidden>
                 </sl-button>
             </div>
             <div class="topmenu__button_group">
@@ -185,8 +189,9 @@ export class TopMenu extends LitElementWw {
                         this._setHelpOverlay(this._helpOverlay);
                     }}
                     circle
-                    >${biQuestionLg}</sl-button
                 >
+                    ${biQuestionLg}<sl-visually-hidden>${this.msg("Help")}</sl-visually-hidden>
+                </sl-button>
             </div>
             <div class="topmenu__button_group">
                 <sl-popup placement="bottom-end" distance="8" arrow ?shift=${collapsed} ?flip=${collapsed}
@@ -204,8 +209,8 @@ export class TopMenu extends LitElementWw {
                         circle
                         ?disabled=${this.component.testLanguage == '' && this.component.testWords.length == 0}
                     >
-                        ${biClipboard}</sl-button
-                    >
+                        ${biClipboard}<sl-visually-hidden>${this.msg("Test Cases")}</sl-visually-hidden>
+                    </sl-button>
                     <div class="topmenu__popup">
                         <b>${this.msg("Language:")} </b>${this.component.testLanguage}
                         <br />
@@ -232,12 +237,14 @@ export class TopMenu extends LitElementWw {
             </div>
             <div class="topmenu__button_group">
                 <sl-button class="topmenu__button definition-trigger" size=${buttonSize} circle
-                    aria-label=${this.msg("Definition")} title=${this.msg("Definition")}
+                    title=${this.msg("Definition")}
                     aria-expanded=${this._definitionOpen}
                     aria-controls=${this._definitionOpen ? 'definition-pane' : nothing}
                     ?disabled=${!this.component.formalDefinitionEnabled && !this.component.transitionsTableEnabled}
                     @click=${() => void this.setDefinitionOpen(!this._definitionOpen)}
-                    @keydown=${this.handleDefinitionKeydown}>${biCodeSlash}</sl-button>
+                    @keydown=${this.handleDefinitionKeydown}>
+                    ${biCodeSlash}<sl-visually-hidden>${this.msg("Definition")}</sl-visually-hidden>
+                </sl-button>
             </div>
             ${this.renderTypeMenu(buttonSize, boundary)}`;
     }

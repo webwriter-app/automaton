@@ -10,32 +10,32 @@
 
     export const templates = {
       'h25e62c96f8182fcc': html`
-          <span>Az automata 
+          <span>Az automata
           <sl-badge variant="success">elfogadja a
-          </sl-badge> a szót 
+          </sl-badge> a szót
           <b>${0}</b>.
           </span>
         `,
 'h28031e78bb7297a9': html`
-          <span>Az automata 
+          <span>Az automata
           <sl-badge variant="danger">elutasítja a
-          </sl-badge> a szót 
+          </sl-badge> a szót
           <b>${0}</b>.
           </span>
         `,
-'h2e7f32ac617924d0': html`Hiányzó átmenet a 
+'h2e7f32ac617924d0': html`Hiányzó átmenet a
           <b>${0}</b>
         `,
-'h5130af20b6d54f05': html`Többszörös átmenet a 
+'h5130af20b6d54f05': html`Többszörös átmenet a
           <b>${0}</b>
         `,
-'h56d667fd1fb9d47d': html`Kérjük, javítsa ki a következőket 
+'h56d667fd1fb9d47d': html`Kérjük, javítsa ki a következőket
           <sl-badge variant="danger">hibák
           </sl-badge> a szimuláció futtatásához:
         `,
-'h6c2fe3d409d7ba36': html`Nem találtunk érvényes elérési utat. Az automata 
+'h6c2fe3d409d7ba36': html`Nem találtunk érvényes elérési utat. Az automata
           <sl-badge variant="danger">elutasítja a
-          </sl-badge> a szót 
+          </sl-badge> a szót
           <b>${0}</b>.
         `,
 's02232ef4da5e61a7': `Kattints duplán vagy érintsd meg hosszan egy csomópont hozzáadásához`,
@@ -112,8 +112,10 @@
 's9274cd474969c49c': `Módváltás (Ctrl+M)`,
 's93ef8405b9b83023': `Állapotdiagram`,
 's94ede397ea7482ef': `Végállapotok`,
+'s95188a7aedfcf343': `Az átmenetek módosítása nem engedélyezett.`,
 's956c5a9fb7ee0b23': `Kézi`,
 's970d041a28d1067d': `Push`,
+'s9743ae66a33c61aa': `A futás leállt, mert túl sok konfiguráció jött létre eredmény nélkül. Ellenőrizd, hogy egy ε-ciklus nem tesz-e folyton új jeleket a verembe.`,
 's9952d0dbf104795a': `Kezdőállapot`,
 's9f4a96e81b296478': `Átmenet hozzáadása húzással és ejtéssel`,
 'sa0a141a796a5b36a': `Bend`,
@@ -160,6 +162,7 @@
 'sea4f20ea1ece70a0': `Meghatározás`,
 'sebb13b4e50b16dcc': `Összekötés felülről`,
 'sed72ab193dd16a0a': `A szimuláció szünetet tartott.`,
+'see1583c51558a666': `Állapotok és átmenetek hozzáadása nem engedélyezett.`,
 'sf01fbe6cf8d14047': `A DFA kiegészítése előtt adj meg egy ábécét.`,
 'sf62fea3229bf87c8': `Hivatalos meghatározás megjelenítése`,
 'sf74f8907aaf4051a': `Átmeneti táblázat`,

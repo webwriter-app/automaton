@@ -3,7 +3,7 @@ import { transitionTable } from "../model/transition-table";
 import type { AutomatonComponent } from "../widgets/webwriter-automaton";
 import { readJflap, writeJflap } from "./jflap";
 
-/** The handlers of the widget's `convertFrom` and `convertTo`; the widget is `this`. */
+/** Drawer file actions and HTML conversion handlers are bound to the automaton. */
 export async function importJff(this: AutomatonComponent, file: File) {
 	const machine = readJflap(await file.text(), this.msg);
 	if (!this.allowedTypes.includes(machine.type)) throw new Error(this.msg("This automaton type is not allowed in this widget."));

@@ -64,33 +64,32 @@
             },
             {
               "kind": "field",
-              "name": "options",
-              "static": true,
-              "default": "options"
-            },
-            {
-              "kind": "field",
-              "name": "optionGroups",
-              "static": true,
-              "default": "optionGroups"
-            },
-            {
-              "kind": "field",
-              "name": "convertFrom",
+              "name": "conversions",
               "type": {
                 "text": "object"
               },
               "static": true,
-              "default": "{ \".jff\": importJff }"
+              "default": "{ table: { to: exportTable } }"
             },
             {
-              "kind": "field",
-              "name": "convertTo",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ \".jff\": exportJff, \"image/svg+xml\": exportSvg, table: exportTable }"
+              "kind": "method",
+              "name": "importJff",
+              "parameters": [
+                {
+                  "name": "[file]",
+                  "type": {
+                    "text": "File[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "exportJff"
+            },
+            {
+              "kind": "method",
+              "name": "exportSvg"
             },
             {
               "kind": "field",
@@ -99,10 +98,9 @@
             },
             {
               "kind": "field",
-              "name": "actions",
-              "privacy": "public",
-              "readonly": true,
-              "description": "Editor actions of the widget drawer: complete a DFA with a sink state, and switch between DFA, NFA and PDA."
+              "name": "options",
+              "description": "Editor actions of the widget drawer: complete a DFA with a sink state, and switch between DFA, NFA and PDA.",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -313,11 +311,6 @@
             {
               "kind": "field",
               "name": "forcedAlphabetInput"
-            },
-            {
-              "kind": "method",
-              "name": "dataChanged",
-              "privacy": "protected"
             },
             {
               "kind": "field",
